@@ -64,6 +64,8 @@
       '...#########', '...#########', '...#########', '############', '############', '############'],
     frage: ['...######...', '..########..', '.###....###.', '.##......##.', '.........##.', '........###.',
       '......###...', '.....###....', '.....##.....', '............', '.....##.....', '.....##.....'],
+    balken: ['............', '.........##.', '.........##.', '......##.##.', '......##.##.', '...##.##.##.',
+      '...##.##.##.', '...##.##.##.', '##.##.##.##.', '##.##.##.##.', '############', '............'],
     brief: ['............', '############', '##........##', '#.#......#.#', '#..#....#..#', '#...#..#...#',
       '#....##....#', '#..........#', '#..........#', '############', '............', '............']
   };
@@ -582,14 +584,14 @@
       count.textContent = n === 0 ? 'Noch nichts ausgewählt' : n === 1 ? '1 Punkt ausgewählt' : `${n} Punkte ausgewählt`;
       const lines = [
         'Hallo Ylva Labs,', '',
-        'wir würden gern unverbindlich mit euch schauen, ob und wie ihr uns helfen könnt.', '',
-        'Das beschäftigt uns:'
+        'wir interessieren uns für euren LinkedIn-Terminservice und würden gern unverbindlich 15 Minuten sprechen.', '',
+        'So sieht es bei uns aus:'
       ];
       picked.forEach(v => lines.push(`- ${v}`));
       if (free) lines.push(`- ${free}`);
       if (!n) lines.push('- ');                           // nothing picked: leave a line to fill in
-      lines.push('', 'Unternehmen:', 'Branche:', 'Ort:', 'Ansprechpartner:in:', 'Telefon (für Rückruf):', '', 'Viele Grüße');
-      send.href = mailto('Unverbindliche Anfrage', lines.join('\n'));
+      lines.push('', 'Unternehmen:', 'Was wir anbieten (z. B. Imagefilm, Social Media, Schnitt):', 'Wunschkunden:', 'Ort:', 'Ansprechpartner:in:', 'Telefon (für Rückruf):', '', 'Viele Grüße');
+      send.href = mailto('Anfrage LinkedIn-Terminservice', lines.join('\n'));
       send.querySelector('.btn-text').textContent = n ? 'Anfrage mit Auswahl vorbereiten' : 'Anfrage vorbereiten';
     };
 

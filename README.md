@@ -1,9 +1,10 @@
 # Ylva Labs
 
-Landingpage von Ylva Labs – „KI für den Mittelstand in Schleswig-Holstein.“ Wir erforschen, wie KI mittelständische Unternehmen
-effizienter macht, und suchen Partnerunternehmen, mit denen wir gemeinsam entwickeln: eine Website oder ein spezielles Programm.
+Landingpage von Ylva Labs – „Neue Kunden für Video- und Content-Dienstleister.“ Ylva Labs übernimmt als Dienstleistung
+das LinkedIn-Outreach (Firmen finden, persönlich anschreiben, nachfassen, Erstgespräche in den Kalender legen) für
+Video- und Content-Dienstleister im DACH-Raum; Websites und Software gibt es weiterhin dazu.
+Die Zahlen im Abschnitt „03 · Zahlen“ stammen anonymisiert aus dem Outreach-Cockpit eines aktuellen Kunden (Stand Ende November 2026).
 Rein statisches HTML/CSS/JS, kein Build-Schritt, direkt für GitHub Pages geeignet.
-
 ## Struktur
 
 ```
