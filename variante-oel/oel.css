@@ -1,0 +1,166 @@
+/* Ylva Labs – Stilvariante „Öl“: weißes Papier, freigestellte Objekte in pastosem Öl,
+   Renaissance-Typografie (Cormorant Garamond) mit römischen Ziffern. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --paper:#fff;
+  --ink:#1b2430;
+  --ultramarin:#24508c;   /* tiefes Blau aus den Schatten der Objekte */
+  --azur:#8fb3d9;
+  --ocker:#b8894a;
+  --muted:#6b7480;
+  --line:rgba(27,36,48,.14);
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
+  --maxw:1240px;
+  --gutter:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* small caps label */
+.label{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.num{font:italic 500 20px/1 var(--serif);color:var(--ocker);letter-spacing:.02em;text-transform:none}
+
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(46px,6.2vw,92px);line-height:.98}
+h1 em,h2 em{font-style:italic;color:var(--ultramarin)}
+h2{font-size:clamp(36px,4.4vw,62px);line-height:1.02}
+h3{font-size:30px;line-height:1.1}
+p{margin:0}
+
+/* buttons: plain, engraved feel */
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:15px 26px;border:1px solid var(--ink);border-radius:999px;
+  font:500 15px/1 var(--sans);text-decoration:none;color:var(--ink);background:transparent;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.solid{background:var(--ultramarin);border-color:var(--ultramarin);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.link{font:italic 500 21px/1 var(--serif);color:var(--ultramarin);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font:500 26px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.brand img{width:26px;height:26px}
+.nav{display:flex;gap:38px}
+.nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a span{font:italic 500 17px var(--serif);color:var(--ocker);margin-right:6px}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px}
+.hero-copy{padding-bottom:20px;position:relative;z-index:2}
+.hero-copy .label{display:block;margin-bottom:34px}
+.hero-lead{max-width:34em;margin:34px 0 40px;font-size:19px;color:#3a4552}
+.hero-ctas{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.hero-art{display:block;position:relative;margin:0}
+.hero-art img{width:min(100%,470px);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(36,80,140,.10))}
+.caption{font:italic 400 15px/1.35 var(--serif);color:var(--muted)}
+.hero-art .caption{position:absolute;right:0;bottom:40px;max-width:15em;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:40px 0 0}
+.facts li{list-style:none;padding:22px 18px 0 0;font-size:14px;color:var(--muted)}
+.facts b{display:block;font:500 30px/1.1 var(--serif);color:var(--ink);margin-bottom:4px}
+.facts ul{padding:0;margin:0}
+
+/* sections */
+section.s{padding:150px 0}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:30px}
+.sec-head .num{font-size:26px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+.pair{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px);align-items:center}
+.pair.rev{grid-template-columns:7fr 5fr}
+.pair .txt p{margin-top:28px;font-size:19px;color:#3a4552;max-width:32em}
+.obj{display:flex;justify-content:center}
+.obj img{filter:drop-shadow(0 24px 34px rgba(36,80,140,.10))}
+
+/* problem: hourglass small and tall */
+#problem .obj img{width:150px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:80px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{list-style:none;padding:30px 28px 0 0}
+.steps .roman{display:block;font:italic 500 54px/1 var(--serif);color:var(--ultramarin);margin-bottom:18px}
+.steps h3{font-size:24px;margin-bottom:10px}
+.steps p{font-size:15px;color:#4a5562}
+#ablauf .obj img{width:min(100%,430px)}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;padding:0;margin:44px 0 0}
+.stats li{list-style:none;padding:26px 30px 26px 0;border-top:1px solid var(--line)}
+.stats b{display:block;font:500 clamp(54px,5.6vw,84px)/1 var(--serif);color:var(--ultramarin);letter-spacing:-.02em}
+.stats .label{display:block;margin:10px 0 6px;color:var(--ink)}
+.stats p{font-size:15px;color:#4a5562}
+#zahlen .obj img{width:min(100%,470px)}
+.lessons{margin-top:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.lessons div{border-top:1px solid var(--ink);padding-top:22px}
+.lessons h3{font-style:italic;font-size:28px;margin-bottom:10px}
+.lessons p{font-size:15px;color:#4a5562}
+.note{margin-top:34px;font:italic 16px var(--serif);color:var(--muted)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,64px);margin-top:70px}
+.card .art{height:300px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:34px}
+.card .art img{max-height:100%;width:auto;filter:drop-shadow(0 20px 26px rgba(36,80,140,.10))}
+.card h3{margin-bottom:12px}
+.card p{font-size:15.5px;color:#4a5562}
+.card .tag{display:inline-block;margin-top:20px;font:italic 500 18px var(--serif);color:var(--ocker)}
+
+/* finder */
+.finder{background:linear-gradient(#fff,#f6f8fb)}
+.finder-box{margin-top:60px;max-width:900px}
+.pains{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.pains label{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line);cursor:pointer;font-size:16px}
+.pains input{appearance:none;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;margin:3px 0 0;flex:none;display:grid;place-content:center}
+.pains input:checked{background:var(--ultramarin);border-color:var(--ultramarin)}
+.pains input:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.other{display:block;margin-top:30px}
+.other input{display:block;width:100%;margin-top:10px;border:0;border-bottom:1px solid var(--ink);padding:12px 0;font:italic 22px var(--serif);background:transparent;outline:none}
+.finder-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;flex-wrap:wrap}
+.finder-foot span{font:italic 18px var(--serif);color:var(--muted)}
+.finder-note{margin-top:18px;font-size:13px;color:var(--muted)}
+
+/* faq */
+.faq{margin-top:50px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line);padding:24px 0}
+.faq summary{list-style:none;cursor:pointer;font:500 26px/1.2 var(--serif);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;color:var(--ocker)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:14px;max-width:44em;color:#4a5562}
+
+/* contact */
+.cta{padding:150px 0 120px;text-align:center}
+.cta .obj img{width:min(100%,560px);margin:0 auto 40px}
+.cta h2{font-size:clamp(44px,6vw,86px)}
+.cta .row{display:flex;justify-content:center;gap:28px;margin-top:44px;align-items:center;flex-wrap:wrap}
+.cta .small{margin-top:26px;color:var(--muted);font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 60px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+footer .brand{margin-bottom:16px;color:var(--ink)}
+footer p+p{margin-top:8px}
+footer .credit{font:italic 15px/1.4 var(--serif)}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .hero .wrap,.pair,.pair.rev{grid-template-columns:1fr}
+  .hero-art{order:-1}.hero-art img{width:68%;margin-bottom:0}.hero-art .caption{display:none}
+  .hero-copy{padding-bottom:30px}
+  .facts,.steps{grid-template-columns:1fr 1fr}
+  .cards,.lessons{grid-template-columns:1fr}
+  .pains{grid-template-columns:1fr}
+  section.s{padding:100px 0}
+  footer .wrap{grid-template-columns:1fr}
+  .pair.rev .obj{order:-1}
+}
