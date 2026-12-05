@@ -279,3 +279,11 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
 .sub footer .wrap{grid-template-columns:1fr;margin-top:0;padding-top:40px;border-top:1px solid var(--line)}
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px}
 .skip:focus{top:12px}
+/* our own account, next to the client figures */
+.own{margin-top:90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start;padding:44px 0 0;border-top:1px solid var(--ink)}
+.own h3{font-size:clamp(30px,3vw,42px);font-style:italic;margin-bottom:12px}
+.own-head p{color:#4d525c;font-size:15.5px;max-width:26em}
+.own-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.own-stats li{border-top:0;padding-top:0}
+.own-stats b{color:var(--ocker)}
+@media (max-width:900px){.own{grid-template-columns:1fr;gap:20px}.own-stats{grid-template-columns:1fr}.own-stats li{border-top:1px solid var(--line);padding-top:20px}}
