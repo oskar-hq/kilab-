@@ -200,8 +200,10 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
   filter:drop-shadow(0 26px 30px rgba(19,42,76,.35));transition:opacity .6s var(--ease),transform .9s var(--ease)}
 .q-obj.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
 .q-cap{position:relative;margin:34px 0 0;font:italic 500 24px/1.25 var(--serif);color:var(--ink);text-align:center;max-width:15em}
+@keyframes qup{from{transform:translateY(40px);opacity:0}}
 @keyframes qin{from{opacity:0;transform:translateY(30px) scale(.97)}}
 .q-close{position:absolute;z-index:3;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.q-close:focus{outline:none}.q-close:focus-visible{outline:2px solid var(--ocker);outline-offset:2px}
 .q-close:hover{background:var(--ink);color:var(--paper)}
 .q-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .q-bar{height:2px;background:var(--line);border-radius:2px;margin-bottom:30px;overflow:hidden}
@@ -262,7 +264,18 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
   .hero h1 span{white-space:normal}
   .stats{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
-  .q-card{padding:28px 20px 26px}
+  /* phone: the quiz takes the whole screen, one calm column */
+  .quiz{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+  .quiz[open]{padding:0;display:block}
+  .q-shell{width:100%;height:100%;min-height:0;border-radius:0;display:flex;flex-direction:column;box-shadow:none;animation:qup .45s var(--ease)}
+  .q-art{flex:none;padding:calc(env(safe-area-inset-top) + 14px) 68px 14px 20px;gap:14px}
+  .q-niche{width:60px}
+  .q-obj{left:50px;width:72px;max-height:56px}
+  .q-cap{font-size:18px;margin-left:14px}
+  .q-close{top:calc(env(safe-area-inset-top) + 14px);right:14px;width:40px;height:40px}
+  .q-card{flex:1;min-height:0;overflow-y:auto;padding:22px 20px 0}
+  .q-step h3{font-size:30px}
+  .q-nav{position:sticky;bottom:0;margin:auto -20px 0;padding:14px 20px calc(env(safe-area-inset-bottom) + 14px);background:var(--paper);border-top:1px solid var(--line)}
 }
 
 /* ---------- sub pages: imprint, privacy, 404 ---------- */
