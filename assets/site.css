@@ -59,7 +59,7 @@ p{margin:0}
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--paper)}
 .hero-media{position:absolute;inset:0;clip-path:inset(22% 34% 16% 34% round 400px 400px 12px 12px);transition:clip-path 1.8s cubic-bezier(.7,0,.2,1) .15s}
 .ready .hero-media{clip-path:inset(0 0 0 0 round 0)}
-.hero-paint{position:absolute;inset:-3%;background:url(img/hero-ruisdael.jpg) 50% 62%/cover no-repeat;transform:scale(1.12);
+.hero-paint{position:absolute;inset:-3%;background:url(img/hero-ruisdael.webp) 50% 62%/cover no-repeat;transform:scale(1.12);
   transition:transform 2.6s var(--ease) .15s;will-change:transform}
 .ready .hero-paint{transform:scale(1.02)}
 .hero-paint.drift{animation:kb 40s ease-in-out infinite alternate}
@@ -93,7 +93,7 @@ p{margin:0}
 .niche{position:relative;width:clamp(220px,26vw,380px);aspect-ratio:3/4.2;border-radius:999px 999px 14px 14px;overflow:hidden;
   box-shadow:0 0 0 1px var(--gold),0 0 0 8px var(--paper),0 0 0 9px rgba(168,122,61,.45),0 40px 70px -30px rgba(19,42,76,.5)}
 .niche-wrap{position:relative}
-.niche .bg{position:absolute;inset:-10%;background:url(img/hero-ruisdael.jpg) 46% 70%/auto 210% no-repeat;will-change:transform}
+.niche .bg{position:absolute;inset:-10%;background:url(img/hero-ruisdael.webp) 46% 70%/auto 210% no-repeat;will-change:transform}
 .scope{position:absolute;z-index:2;left:-34%;bottom:-6%;width:105%;max-width:none;transform:rotate(-24deg);transform-origin:20% 60%;
   filter:drop-shadow(0 26px 24px rgba(19,42,76,.35));animation:scope 9s ease-in-out infinite}
 @keyframes scope{50%{transform:rotate(-20deg) translateY(-6px)}}
@@ -154,7 +154,7 @@ section.s{padding:140px 0}
 
 /* ---------- closing: a cartouche in the clouds ---------- */
 .heaven{position:relative;padding:200px 0 160px;overflow:hidden}
-.heaven .clouds{position:absolute;inset:-8% -3%;background:url(img/wolken-cole.jpg) 50% 45%/cover no-repeat;animation:drift2 60s ease-in-out infinite alternate}
+.heaven .clouds{position:absolute;inset:-8% -3%;background:url(img/wolken-cole.webp) 50% 45%/cover no-repeat;animation:drift2 60s ease-in-out infinite alternate}
 @keyframes drift2{from{transform:scale(1.04) translateX(-2%)}to{transform:scale(1.1) translateX(2%)}}
 .heaven::before,.heaven::after{content:"";position:absolute;left:0;right:0;height:200px;z-index:1;pointer-events:none}
 .heaven::before{top:0;background:linear-gradient(var(--paper),rgba(244,239,230,0))}
@@ -194,7 +194,7 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
 .q-art::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,rgba(255,255,255,.55),transparent 70%)}
 .q-niche{position:relative;width:min(300px,78%);aspect-ratio:3/4.2;border-radius:999px 999px 10px 10px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(168,122,61,.7),0 0 0 9px #ebe3d5,0 0 0 10px rgba(168,122,61,.35),inset 0 -40px 60px -30px rgba(10,20,40,.5)}
-.q-sky{position:absolute;inset:-6%;background:url(img/hero-ruisdael.jpg) 40% 30%/auto 160%;animation:qsky 30s ease-in-out infinite alternate}
+.q-sky{position:absolute;inset:-6%;background:url(img/hero-ruisdael.webp) 40% 30%/auto 160%;animation:qsky 30s ease-in-out infinite alternate}
 @keyframes qsky{to{background-position:60% 40%}}
 .q-obj{position:absolute;left:50%;top:44%;width:min(330px,84%);max-height:56%;object-fit:contain;transform:translate(-50%,-44%) scale(.9) rotate(-4deg);opacity:0;
   filter:drop-shadow(0 26px 30px rgba(19,42,76,.35));transition:opacity .6s var(--ease),transform .9s var(--ease)}
@@ -264,3 +264,18 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
   .steps{grid-template-columns:1fr}
   .q-card{padding:28px 20px 26px}
 }
+
+/* ---------- sub pages: imprint, privacy, 404 ---------- */
+.sub .mark.r{text-decoration:none;display:flex;align-items:center;color:var(--ink)}
+.sub .mark.r:hover{color:var(--paper)}
+.legal-page{max-width:820px;margin:0 auto;padding:150px var(--gutter) 90px}
+.legal-page h1{font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.02em;margin:18px 0 46px;hyphens:manual}
+.legal h2{font-size:clamp(24px,2.6vw,30px);margin:48px 0 12px}
+.legal p,.legal li,.legal address{font-size:16.5px;line-height:1.7;color:#3d424c;font-style:normal}
+.legal p+p,.legal ul+p,.legal p+ul,.legal p+address,.legal address+p{margin-top:12px}
+.legal ul{padding-left:20px;margin:10px 0}
+.legal a{color:var(--ultramarin);text-underline-offset:3px}
+.legal .stand{margin-top:60px}
+.sub footer .wrap{grid-template-columns:1fr;margin-top:0;padding-top:40px;border-top:1px solid var(--line)}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}

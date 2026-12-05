@@ -11,7 +11,7 @@
   };
   const pic = new Image();
   pic.onload = pic.onerror = () => requestAnimationFrame(start);
-  pic.src = 'img/hero-ruisdael.jpg';
+  pic.src = 'assets/img/hero-ruisdael.webp';
   setTimeout(start, 2500); // never wait forever
 
   // Reveal on scroll
