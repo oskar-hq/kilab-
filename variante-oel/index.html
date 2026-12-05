@@ -3,82 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ylva Labs – Neue Kunden für Dienstleister (Stilvariante Öl)</title>
+<title>Ylva Labs – Neue Kunden für Dienstleister</title>
+<meta name="description" content="Wir schreiben passende Firmen persönlich auf LinkedIn an und legen euch die Erstgespräche in den Kalender. Für Video- und Content-Dienstleister im DACH-Raum.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/himmel-ruisdael.jpg">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero-ruisdael.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="oel.css">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body data-contact="info@ylvalabs.de">
 
-<header class="top">
-  <div class="wrap">
-    <a href="./" class="brand"><img src="../assets/icons/mark.svg" alt="">Ylva Labs</a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#ablauf"><span>II</span>So läuft’s</a>
-      <a href="#zahlen"><span>III</span>Zahlen</a>
-      <a href="#fragen"><span>VI</span>Fragen</a>
-    </nav>
-    <a class="btn" href="#anfrage">15 Minuten sprechen →</a>
-  </div>
-</header>
+<!-- No header bar: two quiet marks float above the page -->
+<a class="mark l" href="#top" aria-label="Ylva Labs, nach oben"><img src="logo.svg" alt="">Ylva Labs</a>
+<button class="mark r" type="button" data-quiz>Gespräch anfragen</button>
 
-<main>
-  <!-- Hero: short claim on the left, a window into a painted sky on the right -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="label">LinkedIn-Terminservice · für Video- und Content-Agenturen</span>
-        <h1><span>Neue Kunden</span> <em>für Dienstleister.</em></h1>
-        <p class="hero-lead">Wir schreiben passende Firmen persönlich an und legen euch die Erstgespräche in den Kalender.</p>
-        <div class="hero-ctas">
-          <a class="btn solid" href="#anfrage">Pilotpartner werden →</a>
-          <a class="link" href="#zahlen">Die Zahlen ansehen</a>
-        </div>
-      </div>
-
-      <div class="stage" aria-hidden="true">
-        <!-- construction drawing, as in a Renaissance sketchbook -->
-        <svg class="geo" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet">
-          <circle class="draw" cx="400" cy="330" r="345"/>
-          <rect class="draw" x="55" y="-15" width="690" height="690"/>
-          <path class="draw" d="M55 -15 L745 675 M745 -15 L55 675"/>
-          <path class="draw" d="M400 -40 V900 M-20 790 H820"/>
-          <circle class="draw" cx="400" cy="330" r="236"/>
-          <path class="draw" d="M96 120 a60 60 0 1 0 0.1 0 M36 120 H156 M96 60 V180"/>
-          <path class="draw" d="M690 820 q60 -40 110 0"/>
-          <path class="draw" d="M80 790 v12 M160 790 v12 M240 790 v12 M320 790 v12 M480 790 v12 M560 790 v12 M640 790 v12 M720 790 v12"/>
-          <text x="40" y="70">A</text><text x="752" y="70">B</text><text x="410" y="22">C</text>
-          <text x="690" y="880">fig. I</text>
-        </svg>
-        <div class="window"><div class="sky"></div></div>
-        <img class="bust" src="img/buste.webp" alt="" width="843" height="1300">
+<main id="top">
+  <!-- Hero: the painting is the stage -->
+  <section class="hero" aria-label="Ylva Labs">
+    <div class="hero-media" aria-hidden="true"><div class="hero-paint"></div><div class="hero-veil"></div></div>
+    <div class="hero-copy">
+      <span class="label rise d1">LinkedIn-Terminservice für Video- und Content-Agenturen</span>
+      <h1 class="rise d2"><span>Neue Kunden</span> <span><em>für Dienstleister.</em></span></h1>
+      <p class="hero-lead rise d3">Wir schreiben passende Firmen persönlich an und legen euch die Erstgespräche in den Kalender.</p>
+      <div class="hero-ctas rise d4">
+        <button class="btn light" type="button" data-quiz>Pilotpartner werden →</button>
+        <a class="btn glass" href="#zahlen">Die Zahlen ansehen</a>
       </div>
     </div>
-    <div class="wrap">
-      <ul class="facts">
+    <div class="hero-foot rise d4">
+      <ul>
         <li><b>Rund 30 %</b>Antwortquote</li>
         <li><b>Jede Nachricht</b>von Menschen geprüft</li>
         <li><b>Fester</b>Monatspreis</li>
-        <li><b>Jetzt</b>Pilotpartner gesucht</li>
       </ul>
+      <div class="scrollcue" aria-hidden="true">Weiter<i></i></div>
     </div>
   </section>
 
-  <section class="s" id="problem">
-    <div class="wrap pair">
-      <div class="obj rv"><img src="img/sanduhr.webp" alt="" width="381" height="1100"></div>
-      <div class="txt rv">
-        <div class="sec-head"><span class="num">I.</span><span class="label">Das Problem</span></div>
+  <!-- I. The problem, as a monument: giant words around an arched niche -->
+  <section class="monument" id="problem">
+    <div class="wrap">
+      <div class="mon-row">
+        <div class="big l rv">Ihr dreht.</div>
+        <div class="niche-wrap rv d2" aria-hidden="true">
+          <div class="niche"><div class="bg"></div></div>
+          <img class="scope" src="img/fernrohr.webp" alt="" width="1100" height="514">
+        </div>
+        <div class="big r rv d3">Wir finden.</div>
+      </div>
+      <div class="mon-text rv">
+        <div class="sec-head" style="justify-content:center"><span class="num">I.</span><span class="label">Das Problem</span></div>
         <h2>Gute Arbeit allein bringt keine <em>planbaren</em> Anfragen.</h2>
         <p>Die meisten Agenturen und Freelancer leben von Empfehlungen. Das klappt, bis es plötzlich ruhig wird. Akquise neben laufenden Projekten kostet Drehzeit, und genau dafür fehlt meistens die Ruhe. Das übernehmen wir: regelmäßig, persönlich und messbar.</p>
       </div>
     </div>
   </section>
 
-  <section class="s" id="ablauf" style="padding-top:20px">
+  <section class="s" id="ablauf" style="padding-top:40px">
     <div class="wrap">
       <div class="pair rev">
         <div class="txt rv">
@@ -86,13 +68,16 @@
           <h2>Ihr sagt, wen ihr sucht. <em>Wir liefern die Gespräche.</em></h2>
           <p>Ihr gebt uns eure Wunschkunden, euren LinkedIn-Zugang und euren Kalender. Den Rest erledigen wir mit unserer eigenen Software im Hintergrund, und ein Mensch schaut auf jede Nachricht, bevor sie rausgeht.</p>
         </div>
-        <div class="obj rv"><img src="img/astrolabium.webp" alt="" width="808" height="1100"></div>
+        <div class="obj float rv d2">
+          <svg class="geo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><circle class="draw" cx="50" cy="52" r="46"/><path class="draw" d="M50 0 V100 M0 52 H100 M8 10 L92 94"/></svg>
+          <img src="img/astrolabium.webp" alt="" width="808" height="1100">
+        </div>
       </div>
       <ol class="steps">
         <li class="rv"><span class="roman">i</span><h3>Zielgruppe festlegen</h3><p>Im Erstgespräch klären wir, welche Firmen zu euch passen: Branche, Größe, Region, Ansprechpartner.</p></li>
-        <li class="rv"><span class="roman">ii</span><h3>Passende Firmen finden</h3><p>Wir suchen auf LinkedIn und sortieren aus, was nicht passt. Ihr seht vorab, wen wir anschreiben.</p></li>
-        <li class="rv"><span class="roman">iii</span><h3>Persönlich anschreiben</h3><p>Vernetzen, Erstnachricht, Nachfassen. Jede Nachricht ist auf die Firma zugeschnitten, keine Massenmails.</p></li>
-        <li class="rv"><span class="roman">iv</span><h3>Termin im Kalender</h3><p>Wer Interesse hat, bekommt einen Termin bei euch. Ihr führt nur noch das Gespräch.</p></li>
+        <li class="rv d2"><span class="roman">ii</span><h3>Passende Firmen finden</h3><p>Wir suchen auf LinkedIn und sortieren aus, was nicht passt. Ihr seht vorab, wen wir anschreiben.</p></li>
+        <li class="rv d3"><span class="roman">iii</span><h3>Persönlich anschreiben</h3><p>Vernetzen, Erstnachricht, Nachfassen. Jede Nachricht ist auf die Firma zugeschnitten, keine Massenmails.</p></li>
+        <li class="rv d4"><span class="roman">iv</span><h3>Termin im Kalender</h3><p>Wer Interesse hat, bekommt einen Termin bei euch. Ihr führt nur noch das Gespräch.</p></li>
       </ol>
     </div>
   </section>
@@ -100,23 +85,23 @@
   <section class="s" id="zahlen">
     <div class="wrap">
       <div class="pair">
-        <div class="obj rv"><img src="img/himmelsglobus.webp" alt="" width="928" height="1100"></div>
-        <div class="txt rv">
+        <div class="obj float rv"><img src="img/himmelsglobus.webp" alt="" width="928" height="1100"></div>
+        <div class="txt rv d2">
           <div class="sec-head"><span class="num">III.</span><span class="label">Zahlen</span></div>
           <h2>Keine Versprechen. <em>Echte Zahlen</em> aus dem Betrieb.</h2>
           <p>So läuft unsere Software bei einem aktuellen Kunden, einem B2B-Dienstleister mit Zielgruppe im DACH-Raum. Gemessen seit Oktober 2026, Stand Ende November.</p>
           <ul class="stats">
-            <li><b>1.100+</b><span class="label">Vernetzungsanfragen</span><p>gezielt an vorab geprüfte Entscheider verschickt.</p></li>
-            <li><b>28 %</b><span class="label">angenommen</span><p>Über 300 neue Kontakte, ganz ohne Notiz in der Anfrage.</p></li>
-            <li><b>29 %</b><span class="label">Antwortquote</span><p>66 Antworten auf 225 persönliche Nachrichten.</p></li>
-            <li><b>11</b><span class="label">Erstgespräche</span><p>vereinbart, aus 66 Antworten in rund acht Wochen.</p></li>
+            <li><b data-count="1100" data-suffix="+">1.100+</b><span class="label">Vernetzungsanfragen</span><p>gezielt an vorab geprüfte Entscheider verschickt.</p></li>
+            <li><b data-count="28" data-suffix=" %">28 %</b><span class="label">angenommen</span><p>Über 300 neue Kontakte, ganz ohne Notiz in der Anfrage.</p></li>
+            <li><b data-count="29" data-suffix=" %">29 %</b><span class="label">Antwortquote</span><p>66 Antworten auf 225 persönliche Nachrichten.</p></li>
+            <li><b data-count="11" data-suffix="">11</b><span class="label">Erstgespräche</span><p>vereinbart, aus 66 Antworten in rund acht Wochen.</p></li>
           </ul>
         </div>
       </div>
-      <div class="lessons rv">
-        <div><h3>Länger wirkt.</h3><p>Nachrichten über 1.000 Zeichen bekommen doppelt so oft eine Antwort wie kurze.</p></div>
-        <div><h3>Keine Frage zum Schluss.</h3><p>Ohne Frage am Ende antworten mehr als doppelt so viele.</p></div>
-        <div><h3>Nachfassen lohnt sich.</h3><p>Rund 40 % aller Antworten kommen erst beim Nachfassen.</p></div>
+      <div class="lessons">
+        <div class="rv"><h3>Länger wirkt.</h3><p>Nachrichten über 1.000 Zeichen bekommen doppelt so oft eine Antwort wie kurze.</p></div>
+        <div class="rv d2"><h3>Keine Frage zum Schluss.</h3><p>Ohne Frage am Ende antworten mehr als doppelt so viele.</p></div>
+        <div class="rv d3"><h3>Nachfassen lohnt sich.</h3><p>Rund 40 % aller Antworten kommen erst beim Nachfassen.</p></div>
       </div>
       <p class="note">Zahlen anonymisiert, Kundendaten bleiben beim Kunden. Ergebnisse hängen von Zielgruppe und Angebot ab.</p>
     </div>
@@ -124,7 +109,6 @@
 
   <section class="s" id="leistungen">
     <div class="wrap">
-      <hr class="rule" style="margin-bottom:80px">
       <div class="sec-head"><span class="num">IV.</span><span class="label">Leistungen</span></div>
       <h2>Was wir für euch <em>übernehmen.</em></h2>
       <div class="cards">
@@ -134,50 +118,25 @@
           <p>Suchen, anschreiben, nachfassen, Termin legen. Als Dienstleistung zum festen Monatspreis, mit Übersicht, was gerade passiert.</p>
           <span class="tag">Neue Kunden</span>
         </article>
-        <article class="card rv">
+        <article class="card rv d2">
           <div class="art obj"><img src="img/spiegel.webp" alt="" width="569" height="1100"></div>
           <h3>Websites</h3>
           <p>Damit Interessenten nach dem ersten Kontakt sehen, was ihr könnt: modern, schnell auf dem Handy und bei Google sichtbar.</p>
-          <span class="tag">Gefunden werden</span>
+          <span class="tag">Gut gesehen werden</span>
         </article>
-        <article class="card rv">
+        <article class="card rv d3">
           <div class="art obj"><img src="img/globusuhr.webp" alt="" width="737" height="1100"></div>
           <h3>Software und KI-Helfer</h3>
-          <p>Programme und Automationen genau für euren Ablauf, zum Beispiel für Anfragen, Angebote oder Projektplanung.</p>
+          <p>Programme und Automationen genau für euren Ablauf, zum Beispiel für Anfragen, Angebote oder Projektplanung. Wie ein Uhrwerk, das im Hintergrund läuft.</p>
           <span class="tag">Zeit sparen</span>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="s finder" id="anfrage">
-    <div class="wrap">
-      <div class="sec-head"><span class="num">V.</span><span class="label">Anfrage</span></div>
-      <h2>Wie kommen bei euch <em>neue Kunden</em> rein?</h2>
-      <p style="margin-top:24px;max-width:40em;font-size:18px;color:#3d4350">Kreuzt an, was passt, oder schreibt es in euren Worten. Daraus wird eine kurze E-Mail, die ihr nur noch abschicken müsst. Wir melden uns für 15 Minuten am Telefon. Unverbindlich und noch kein Auftrag.</p>
-      <form class="finder-box" id="finder" onsubmit="return false">
-        <fieldset class="pains">
-          <legend class="sr-only">Wie ihr heute an neue Kunden kommt</legend>
-          <label><input type="checkbox" value="Neue Kunden kommen fast nur über Empfehlungen"><span>Neue Kunden kommen fast nur über Empfehlungen</span></label>
-          <label><input type="checkbox" value="Neben den Projekten fehlt die Zeit für Akquise"><span>Neben den Projekten fehlt die Zeit für Akquise</span></label>
-          <label><input type="checkbox" value="Anfragen kommen unregelmäßig, mal viel, mal gar nichts"><span>Anfragen kommen unregelmäßig, mal viel, mal gar nichts</span></label>
-          <label><input type="checkbox" value="Wir wollen LinkedIn nutzen, wissen aber nicht wie"><span>Wir wollen LinkedIn nutzen, wissen aber nicht wie</span></label>
-          <label><input type="checkbox" value="Wir hätten gern größere oder bessere Kunden"><span>Wir hätten gern größere oder bessere Kunden</span></label>
-          <label><input type="checkbox" value="Wir brauchen auch eine neue oder bessere Website"><span>Wir brauchen auch eine neue oder bessere Website</span></label>
-        </fieldset>
-        <label class="other"><span class="label">Oder in euren Worten</span><input type="text" id="finder-other" placeholder="z. B. „Wir suchen mehr Imagefilm-Kunden aus dem Mittelstand“" maxlength="200"></label>
-        <div class="finder-foot">
-          <span id="finder-count">Noch nichts ausgewählt</span>
-          <a class="btn solid" id="finder-send" href="mailto:info@ylvalabs.de?subject=Anfrage%20LinkedIn-Terminservice">Anfrage vorbereiten →</a>
-        </div>
-        <p class="finder-note">Öffnet euer E-Mail-Programm mit einer vorformulierten Nachricht. Es wird nichts automatisch gesendet und nichts gespeichert.</p>
-      </form>
-    </div>
-  </section>
-
   <section class="s" id="fragen">
     <div class="wrap" style="max-width:980px">
-      <div class="sec-head"><span class="num">VI.</span><span class="label">Fragen</span></div>
+      <div class="sec-head"><span class="num">V.</span><span class="label">Fragen</span></div>
       <h2>Was Agenturen uns <em>vorher</em> fragen.</h2>
       <div class="faq">
         <details open><summary>Ist eine Anfrage schon ein Auftrag?</summary><p>Nein. Wir sprechen erst 15 Minuten am Telefon und schauen, ob eure Zielgruppe auf LinkedIn gut erreichbar ist. Erst wenn ihr einen konkreten Vorschlag habt, entscheidet ihr, ob wir zusammen starten.</p></details>
@@ -190,19 +149,18 @@
     </div>
   </section>
 
-  <!-- Closing: a cartouche held up in a painted sky -->
+  <!-- VI. Contact: a cartouche held up in a painted sky, with the clock for "15 minutes" -->
   <section class="heaven" id="kontakt">
     <div class="clouds" aria-hidden="true"></div>
     <div class="wrap">
       <div class="cartouche rv">
-        <img class="ink" src="img/tintenfass.webp" alt="" width="1100" height="640">
-        <div class="sec-head"><span class="num">VII.</span><span class="label">Kontakt</span></div>
+        <img class="ink" src="img/tischuhr.webp" alt="" width="898" height="965" style="width:min(44%,280px);top:-110px">
+        <div class="sec-head"><span class="num">VI.</span><span class="label">Kontakt</span></div>
         <h2>Ihr macht die Projekte.<br><em>Wir holen die Gespräche.</em></h2>
         <div class="row">
-          <a class="btn solid" href="mailto:info@ylvalabs.de?subject=Anfrage%20LinkedIn-Terminservice">15 Minuten sprechen →</a>
-          <a class="link" href="#anfrage">Erst ankreuzen, was passt</a>
+          <button class="btn solid" type="button" data-quiz>15 Minuten sprechen →</button>
         </div>
-        <p class="small">Oder direkt an <a href="mailto:info@ylvalabs.de">info@ylvalabs.de</a>. Kostenlos, unverbindlich und noch kein Auftrag.</p>
+        <p class="small">Fünf kurze Fragen, dann melden wir uns. Oder direkt an <a href="mailto:info@ylvalabs.de">info@ylvalabs.de</a>.</p>
       </div>
     </div>
   </section>
@@ -210,47 +168,97 @@
 
 <footer>
   <div class="frieze" aria-hidden="true"><div>NEVE KVNDEN FÜR DIENSTLEISTER<span>·</span>PERSÖNLICH ÜBER LINKEDIN<span>·</span>JEDE NACHRICHT GEPRÜFT<span>·</span>NEVE KVNDEN FÜR DIENSTLEISTER<span>·</span>PERSÖNLICH ÜBER LINKEDIN<span>·</span>JEDE NACHRICHT GEPRÜFT<span>·</span></div></div>
-  <div class="wrap" style="margin-top:60px">
+  <div class="wrap">
     <div>
-      <a href="./" class="brand"><img src="../assets/icons/mark.svg" alt="">Ylva Labs</a>
+      <a href="#top" class="brand"><img src="logo.svg" alt="">Ylva Labs</a>
       <p>Wir sind ein junges KI-Lab aus Angeln. Mit eigener Software übernehmen wir für Video- und Content-Dienstleister im DACH-Raum das LinkedIn-Outreach bis zum fertigen Erstgespräch.</p>
       <p>info@ylvalabs.de · Pommerby, Schleswig-Holstein · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p>
     </div>
-    <p class="credit">Bildmotive: eigene Übermalungen gemeinfreier Werke aus dem Metropolitan Museum of Art (Open Access, CC0): Jacob van Ruisdael, Weizenfelder (um 1670); Thomas Cole, Wolken (um 1838); G. B. Piranesi, Arco di Tito (um 1760); dazu Büste, Sanduhr, Astrolabium (1462), Himmelsglobus, Globusuhr (1579), Marmorhand, Spiegel, Tintenfass.</p>
+    <p class="credit">Bildmotive: eigene Übermalungen gemeinfreier Werke aus dem Metropolitan Museum of Art (Open Access, CC0): Jacob van Ruisdael, Weizenfelder (um 1670); Thomas Cole, Wolken (um 1838); G. B. Piranesi, Arco di Tito (um 1760); Fernrohr, Astrolabium (1462), Himmelsglobus, Tischuhr (1554), Globusuhr (1579), Marmorhand, Spiegel.</p>
   </div>
   <div class="ruin" aria-hidden="true"></div>
 </footer>
 
-<script>
-(function(){
-  // reveal on scroll
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+<!-- The enquiry quiz: opens above the page from every call to action -->
+<dialog class="quiz" id="quiz" aria-labelledby="q-title">
+  <form class="q-card" id="q-form" novalidate>
+    <button class="q-close" type="button" data-close aria-label="Schließen">×</button>
+    <div class="q-top"><span class="num" id="q-step-no">I.</span><span class="label" id="q-count">Frage 1 von 5</span></div>
+    <div class="q-bar"><i id="q-bar"></i></div>
+    <h2 class="sr-only" id="q-title">Kurze Anfrage an Ylva Labs</h2>
 
-  // the bust and the sky move a little against each other: depth in the hero
-  var stage=document.querySelector('.stage'),bust=document.querySelector('.bust'),win=document.querySelector('.window');
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(stage&&!calm&&matchMedia('(pointer:fine)').matches){
-    addEventListener('pointermove',function(e){
-      var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-      bust.style.transform='translate('+(x*-18)+'px,'+(y*-10)+'px)';
-      win.style.transform='translate('+(x*8)+'px,'+(y*5)+'px)';
-    },{passive:true});
-  }
+    <fieldset class="q-step" data-name="Was ihr macht" style="border:0;padding:0;margin:0">
+      <h3>Was macht ihr?</h3><p class="hint">Damit wir wissen, für wen wir schreiben würden.</p>
+      <div class="opts" data-single>
+        <label><input type="radio" name="art" value="Videoproduktion"><span>Videoproduktion</span></label>
+        <label><input type="radio" name="art" value="Content und Social Media"><span>Content und Social Media</span></label>
+        <label><input type="radio" name="art" value="Foto und Design"><span>Foto und Design</span></label>
+        <label><input type="radio" name="art" value="Agentur mit mehreren Leistungen"><span>Agentur mit mehreren Leistungen</span></label>
+        <label><input type="radio" name="art" value="Etwas anderes"><span>Etwas anderes</span></label>
+      </div>
+    </fieldset>
 
-  // finder: build the mail from the ticks
-  var f=document.getElementById('finder'); if(!f) return;
-  var boxes=f.querySelectorAll('input[type=checkbox]'),other=document.getElementById('finder-other'),
-      count=document.getElementById('finder-count'),send=document.getElementById('finder-send'),to=document.body.dataset.contact;
-  function upd(){
-    var picked=[].filter.call(boxes,function(b){return b.checked}).map(function(b){return '- '+b.value});
-    if(other.value.trim()) picked.push('- '+other.value.trim());
-    count.textContent=picked.length?picked.length+(picked.length===1?' Punkt':' Punkte')+' ausgewählt':'Noch nichts ausgewählt';
-    var body='Hallo Ylva Labs,\n\nbei uns sieht es so aus:\n'+(picked.join('\n')||'- (bitte ergänzen)')+'\n\nLasst uns gern 15 Minuten telefonieren.\n';
-    send.href='mailto:'+to+'?subject='+encodeURIComponent('Anfrage LinkedIn-Terminservice')+'&body='+encodeURIComponent(body);
-  }
-  f.addEventListener('input',upd); upd();
-})();
-</script>
+    <fieldset class="q-step" data-name="Teamgröße" style="border:0;padding:0;margin:0">
+      <h3>Wie groß seid ihr?</h3><p class="hint">Grob reicht.</p>
+      <div class="opts" data-single>
+        <label><input type="radio" name="team" value="Allein"><span>Allein</span></label>
+        <label><input type="radio" name="team" value="2 bis 5 Leute"><span>2 bis 5 Leute</span></label>
+        <label><input type="radio" name="team" value="6 bis 15 Leute"><span>6 bis 15 Leute</span></label>
+        <label><input type="radio" name="team" value="Mehr als 15"><span>Mehr als 15</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q-step" data-name="Woher neue Kunden heute kommen" style="border:0;padding:0;margin:0">
+      <h3>Woher kommen heute neue Kunden?</h3><p class="hint">Mehrere Antworten möglich.</p>
+      <div class="opts">
+        <label><input type="checkbox" name="quelle" value="Empfehlungen"><span>Empfehlungen</span></label>
+        <label><input type="checkbox" name="quelle" value="Eigenes Netzwerk"><span>Eigenes Netzwerk</span></label>
+        <label><input type="checkbox" name="quelle" value="LinkedIn"><span>LinkedIn</span></label>
+        <label><input type="checkbox" name="quelle" value="Website und Google"><span>Website und Google</span></label>
+        <label><input type="checkbox" name="quelle" value="Plattformen und Ausschreibungen"><span>Plattformen und Ausschreibungen</span></label>
+        <label><input type="checkbox" name="quelle" value="Eigene Kaltakquise"><span>Eigene Kaltakquise</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="q-step" data-name="Wunschkunden" style="border:0;padding:0;margin:0">
+      <h3>Wen wollt ihr erreichen?</h3><p class="hint">Mehrere Antworten möglich, gern mit eigenen Worten.</p>
+      <div class="opts">
+        <label><input type="checkbox" name="ziel" value="Mittelstand"><span>Mittelstand</span></label>
+        <label><input type="checkbox" name="ziel" value="Konzerne"><span>Konzerne</span></label>
+        <label><input type="checkbox" name="ziel" value="Start-ups"><span>Start-ups</span></label>
+        <label><input type="checkbox" name="ziel" value="Andere Agenturen"><span>Andere Agenturen</span></label>
+        <label><input type="checkbox" name="ziel" value="Öffentliche Hand und Vereine"><span>Öffentliche Hand und Vereine</span></label>
+      </div>
+      <label class="field"><span>In euren Worten (optional)</span><input type="text" name="ziel_text" maxlength="200" placeholder="z. B. Maschinenbauer in Süddeutschland, die Recruiting-Videos brauchen"></label>
+    </fieldset>
+
+    <fieldset class="q-step" data-name="Kontakt" style="border:0;padding:0;margin:0">
+      <h3>Wie erreichen wir euch?</h3><p class="hint">Wir melden uns für 15 Minuten. Unverbindlich und noch kein Auftrag.</p>
+      <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="field"><span>Firma</span><input type="text" name="firma" autocomplete="organization"></label>
+      <label class="field"><span>E-Mail</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span>Telefon (optional)</span><input type="tel" name="tel" autocomplete="tel"></label>
+    </fieldset>
+
+    <div class="q-step" id="q-done">
+      <h3>Danke! So sieht eure Anfrage aus.</h3>
+      <p class="hint">Schickt sie uns per E-Mail an <b>info@ylvalabs.de</b>. Es wird nichts automatisch gesendet und nichts gespeichert.</p>
+      <div class="q-sum" id="q-sum"></div>
+      <div class="q-done-row">
+        <a class="btn solid" id="q-mail" href="mailto:info@ylvalabs.de">E-Mail öffnen →</a>
+        <button class="btn" type="button" id="q-copy">Text kopieren</button>
+      </div>
+      <p class="q-note" id="q-copied" aria-live="polite"></p>
+    </div>
+
+    <p class="q-err" id="q-err" aria-live="polite"></p>
+    <div class="q-nav" id="q-nav">
+      <button class="link" type="button" id="q-back">← Zurück</button>
+      <button class="btn solid" type="submit" id="q-next">Weiter →</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="oel.js" defer></script>
 </body>
 </html>

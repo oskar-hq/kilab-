@@ -10,6 +10,7 @@ FLOOD = float(sys.argv[5]) if len(sys.argv) > 5 else 2.5
 FINE = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
 FULL = len(sys.argv) > 7 and sys.argv[7] == 'full'
 WORK = int(sys.argv[8]) if len(sys.argv) > 8 else 1500
+RELIEF = float(sys.argv[9]) if len(sys.argv) > 9 else 1.0
 rng = np.random.default_rng(seed)
 
 img = cv2.imread(src)
@@ -143,9 +144,9 @@ noise = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.
 hb = hb + noise
 nx_ = cv2.Sobel(hb, cv2.CV_32F, 1, 0, ksize=3); ny_ = cv2.Sobel(hb, cv2.CV_32F, 0, 1, ksize=3)
 light = (-nx_ * 0.7 - ny_ * 0.7)  # light from top-left
-shade = np.clip(1 + light * 0.55, 0.8, 1.18)[..., None]
+shade = np.clip(1 + light * 0.55 * RELIEF, 0.8, 1.18)[..., None]
 out = np.clip(canvas * shade, 0, 255)
-spec = np.clip(light - 0.25, 0, 1)[..., None] * 60
+spec = np.clip(light - 0.25, 0, 1)[..., None] * 60 * RELIEF
 out = np.clip(out + spec, 0, 255)
 
 a = np.ones_like(alpha) if FULL else np.clip(alpha, 0, 1)
