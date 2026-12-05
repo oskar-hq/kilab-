@@ -36,7 +36,7 @@ python3 -m http.server 8000   # dann http://localhost:8000
 
 Die vorige Website ist unverändert gesichert:
 
-- Branch `website-pixel` und Tag `website-pixel-2026-12-05` (Stand vom 5. Dezember 2026, Commit `3972476`).
+- Branch `website-pixel` (Stand vom 5. Dezember 2026, Commit `3972476`).
 
 Zurücksetzen: den Live-Branch wieder auf diesen Stand bringen, zum Beispiel mit
 `git push --force-with-lease origin website-pixel:claude/inspiring-babbage-yy5mi9`.
