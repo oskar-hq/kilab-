@@ -71,6 +71,9 @@
   const roman = ['I.', 'II.', 'III.', 'IV.', 'V.', 'VI.'];
   const $ = id => document.getElementById(id);
   let at = 0, text = '';
+  const objs = [...dlg.querySelectorAll('.q-obj')];
+  const caps = ['Erzählt uns kurz, wer ihr seid.', 'Wir passen den Aufwand an euch an.', 'Wo sucht ihr heute nach Kunden?',
+    'Sagt uns, wen wir finden sollen.', 'Nur noch, wie wir euch erreichen.', 'Danke. Den Rest erledigen wir.'];
 
   const show = i => {
     at = i;
@@ -83,6 +86,8 @@
     $('q-nav').style.display = done ? 'none' : '';
     $('q-next').textContent = i === questions - 1 ? 'Anfrage fertigstellen →' : 'Weiter →';
     $('q-err').textContent = '';
+    objs.forEach((o, k) => o.classList.toggle('on', k === i));
+    $('q-cap').textContent = caps[i];
     const first = steps[i].querySelector('input, a.btn');
     if (first && matchMedia('(pointer:fine)').matches) first.focus({ preventScroll: true });
   };
@@ -148,7 +153,7 @@
   const close = () => dlg.close();
   dlg.addEventListener('close', () => document.body.classList.remove('locked'));
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  form.querySelector('[data-close]').addEventListener('click', close);
+  dlg.querySelector('[data-close]').addEventListener('click', close);
   document.querySelectorAll('[data-quiz]').forEach(b => b.addEventListener('click', open));
   if (location.hash === '#anfrage') open();
   show(0);

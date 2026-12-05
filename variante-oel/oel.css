@@ -65,14 +65,14 @@ p{margin:0}
 .hero-paint.drift{animation:kb 40s ease-in-out infinite alternate}
 @keyframes kb{from{background-position:44% 62%}to{background-position:56% 58%}}
 .hero-veil{position:absolute;inset:0;background:
-  radial-gradient(70% 55% at 50% 40%,rgba(14,30,56,.62),rgba(14,30,56,.18) 70%,rgba(14,30,56,0)),
+  radial-gradient(62% 50% at 50% 52%,rgba(12,26,50,.72),rgba(12,26,50,.38) 60%,rgba(12,26,50,.08) 100%),
   linear-gradient(180deg,rgba(14,30,56,.35),rgba(14,30,56,0) 30%,rgba(14,30,56,0) 70%,rgba(14,30,56,.45))}
 .hero-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--paper);padding:0 var(--gutter) 6vh}
-.hero .label{color:rgba(244,239,230,.85);margin-bottom:26px}
+.hero .label{font-size:14.5px;color:#fff;margin-bottom:26px;font-weight:500;letter-spacing:.04em;text-shadow:0 1px 14px rgba(8,18,36,.8)}
 .hero h1{font-size:clamp(54px,9.6vw,156px);line-height:.92;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(10,20,40,.35)}
 .hero h1 span{display:block;white-space:nowrap}
 .hero h1 em{font-style:italic;color:#d9e6f5}
-.hero-lead{max-width:30em;margin:30px auto 38px;font-size:clamp(17px,1.5vw,20px);color:rgba(244,239,230,.92)}
+.hero-lead{max-width:30em;margin:30px auto 38px;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.45;color:#fff;text-shadow:0 1px 2px rgba(8,18,36,.55),0 2px 22px rgba(8,18,36,.85)}
 .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .rise{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .ready .rise{opacity:1;transform:none}
@@ -185,11 +185,23 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
 .quiz{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:auto}
 .quiz::backdrop{background:rgba(14,26,46,.55);backdrop-filter:blur(6px)}
 .quiz[open]{display:grid;place-items:center;padding:24px}
-.q-card{position:relative;width:min(640px,100%);background:var(--paper);border-radius:280px 280px 12px 12px;padding:110px clamp(22px,5vw,56px) 36px;
-  box-shadow:0 0 0 1px var(--gold),0 0 0 8px var(--paper),0 0 0 9px rgba(168,122,61,.45),0 60px 120px -40px rgba(0,0,0,.6);
-  animation:qin .7s var(--ease)}
+.q-shell{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);width:min(1040px,100%);min-height:min(640px,calc(100svh - 48px));
+  background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.65);animation:qin .7s var(--ease)}
+.q-card{position:relative;display:flex;flex-direction:column;padding:56px clamp(22px,4vw,56px) 36px}
+.q-card .q-step.on{flex:1}
+/* left panel: a painted niche, the object changes with each question */
+.q-art{position:relative;background:#ebe3d5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 36px 40px;overflow:hidden}
+.q-art::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,rgba(255,255,255,.55),transparent 70%)}
+.q-niche{position:relative;width:min(300px,78%);aspect-ratio:3/4.2;border-radius:999px 999px 10px 10px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(168,122,61,.7),0 0 0 9px #ebe3d5,0 0 0 10px rgba(168,122,61,.35),inset 0 -40px 60px -30px rgba(10,20,40,.5)}
+.q-sky{position:absolute;inset:-6%;background:url(img/hero-ruisdael.jpg) 40% 30%/auto 160%;animation:qsky 30s ease-in-out infinite alternate}
+@keyframes qsky{to{background-position:60% 40%}}
+.q-obj{position:absolute;left:50%;top:44%;width:min(330px,84%);max-height:56%;object-fit:contain;transform:translate(-50%,-44%) scale(.9) rotate(-4deg);opacity:0;
+  filter:drop-shadow(0 26px 30px rgba(19,42,76,.35));transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.q-obj.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.q-cap{position:relative;margin:34px 0 0;font:italic 500 24px/1.25 var(--serif);color:var(--ink);text-align:center;max-width:15em}
 @keyframes qin{from{opacity:0;transform:translateY(30px) scale(.97)}}
-.q-close{position:absolute;top:22px;right:50%;transform:translateX(50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.q-close{position:absolute;z-index:3;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
 .q-close:hover{background:var(--ink);color:var(--paper)}
 .q-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .q-bar{height:2px;background:var(--line);border-radius:2px;margin-bottom:30px;overflow:hidden}
@@ -228,6 +240,12 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
   .geo .draw{stroke-dashoffset:0}
 }
 @media (max-width:900px){
+  .q-shell{grid-template-columns:1fr;min-height:0}
+  .q-art{flex-direction:row;gap:18px;padding:22px 64px 22px 22px;justify-content:flex-start}
+  .q-niche{width:84px;aspect-ratio:3/4;flex:none;box-shadow:0 0 0 1px rgba(168,122,61,.7)}
+  .q-obj{left:64px;width:92px;max-height:74px}
+  .q-cap{margin:0 0 0 22px;font-size:20px;text-align:left}
+  .q-card{padding-top:30px}
   .pair,.pair.rev{grid-template-columns:1fr}
   .pair.rev .obj{order:-1}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -244,5 +262,5 @@ footer .credit{font:italic 15px/1.45 var(--serif)}
   .hero h1 span{white-space:normal}
   .stats{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
-  .q-card{border-radius:160px 160px 12px 12px;padding-top:90px}
+  .q-card{padding:28px 20px 26px}
 }

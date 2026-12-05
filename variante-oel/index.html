@@ -181,8 +181,19 @@
 
 <!-- The enquiry quiz: opens above the page from every call to action -->
 <dialog class="quiz" id="quiz" aria-labelledby="q-title">
+  <div class="q-shell">
+  <button class="q-close" type="button" data-close aria-label="Schließen">×</button>
+  <aside class="q-art" aria-hidden="true">
+    <div class="q-niche"><div class="q-sky"></div></div>
+    <img class="q-obj on" src="img/hand.webp" alt="">
+    <img class="q-obj" src="img/astrolabium.webp" alt="">
+    <img class="q-obj" src="img/fernrohr.webp" alt="">
+    <img class="q-obj" src="img/himmelsglobus.webp" alt="">
+    <img class="q-obj" src="img/tischuhr.webp" alt="">
+    <img class="q-obj" src="img/globusuhr.webp" alt="">
+    <p class="q-cap" id="q-cap">Erzählt uns kurz, wer ihr seid.</p>
+  </aside>
   <form class="q-card" id="q-form" novalidate>
-    <button class="q-close" type="button" data-close aria-label="Schließen">×</button>
     <div class="q-top"><span class="num" id="q-step-no">I.</span><span class="label" id="q-count">Frage 1 von 5</span></div>
     <div class="q-bar"><i id="q-bar"></i></div>
     <h2 class="sr-only" id="q-title">Kurze Anfrage an Ylva Labs</h2>
@@ -257,6 +268,7 @@
       <button class="btn solid" type="submit" id="q-next">Weiter →</button>
     </div>
   </form>
+  </div>
 </dialog>
 
 <script src="oel.js" defer></script>
