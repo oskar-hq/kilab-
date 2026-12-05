@@ -7,11 +7,14 @@ src, dst = sys.argv[1], sys.argv[2]
 seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 margin = float(sys.argv[4]) if len(sys.argv) > 4 else 0.03
 FLOOD = float(sys.argv[5]) if len(sys.argv) > 5 else 2.5
+FINE = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
+FULL = len(sys.argv) > 7 and sys.argv[7] == 'full'
+WORK = int(sys.argv[8]) if len(sys.argv) > 8 else 1500
 rng = np.random.default_rng(seed)
 
 img = cv2.imread(src)
 h0, w0 = img.shape[:2]
-s = 1500 / max(h0, w0)
+s = WORK / max(h0, w0)
 img = cv2.resize(img, (int(w0 * s), int(h0 * s)), interpolation=cv2.INTER_AREA)
 H, W = img.shape[:2]
 
@@ -42,7 +45,8 @@ fl = flood[1:-1, 1:-1] > 0
 mask[fl] = cv2.GC_PR_BGD
 mask[cv2.erode(fl.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0] = cv2.GC_BGD
 bgd, fgd = np.zeros((1, 65)), np.zeros((1, 65))
-cv2.grabCut(img, mask, None, bgd, fgd, 6, cv2.GC_INIT_WITH_MASK)
+if not FULL:
+    cv2.grabCut(img, mask, None, bgd, fgd, 6, cv2.GC_INIT_WITH_MASK)
 fg = np.where((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
 fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
 n, lab, stats, _ = cv2.connectedComponentsWithStats(fg)
@@ -55,6 +59,8 @@ ff = fg.copy(); m2 = np.zeros((H + 2, W + 2), np.uint8)
 cv2.floodFill(ff, m2, (0, 0), 255)
 fg = fg | cv2.bitwise_not(ff)
 fg = cv2.erode(fg, np.ones((3, 3), np.uint8))
+if FULL:
+    fg = np.full((H, W), 255, np.uint8)
 
 # --- tone and palette -----------------------------------------------------
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -109,7 +115,7 @@ def stroke(cx, cy, length, width, a, color, hval):
         cv2.line(height, a0, a1, float(hval + dh), max(1, int(width * 0.12)), cv2.LINE_AA, shift=2)
     cv2.fillPoly(alpha, [p], 1.0, cv2.LINE_AA, shift=2)
 
-scale = max(H, W) / 1500
+scale = max(H, W) / 1500 * FINE
 layers = [(48, 15, 16), (30, 10, 10), (17, 6, 6)]
 for li, (ln, wd, step) in enumerate(layers):
     ln *= scale; wd *= scale; step *= scale
@@ -122,7 +128,7 @@ for li, (ln, wd, step) in enumerate(layers):
         if not inside[yi, xi]:
             continue
         # finest layer only where there is detail or near the edge
-        if li == 2 and mag[yi, xi] < 0.12 and fgd_dist[yi, xi] > 20 * scale and rng.random() < 0.6:
+        if li == 2 and mag[yi, xi] < 0.06 and fgd_dist[yi, xi] > 20 * scale and rng.random() < 0.3:
             continue
         a = ang[yi, xi] + rng.normal(0, 0.22)
         c = col[yi, xi] + rng.normal(0, 9) + rng.normal(0, 2, 3)
@@ -142,7 +148,7 @@ out = np.clip(canvas * shade, 0, 255)
 spec = np.clip(light - 0.25, 0, 1)[..., None] * 60
 out = np.clip(out + spec, 0, 255)
 
-a = np.clip(alpha, 0, 1)
+a = np.ones_like(alpha) if FULL else np.clip(alpha, 0, 1)
 a = cv2.GaussianBlur(a, (0, 0), 0.6)
 ys_, xs2 = np.where(a > 0.02)
 y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs2.min(), xs2.max() + 1

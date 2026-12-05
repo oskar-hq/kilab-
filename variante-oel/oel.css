@@ -1,5 +1,6 @@
-/* Ylva Labs – Stilvariante „Öl“: weißes Papier, freigestellte Objekte in pastosem Öl,
-   Renaissance-Typografie (Cormorant Garamond) mit römischen Ziffern. */
+/* Ylva Labs – Stilvariante „Öl“ (v2: „Die Werkstatt“)
+   Pergament statt Weiß, gemalte Kulissen (Ruisdael, Cole), freigestellte Objekte in feinem Öl,
+   Konstruktionslinien wie in Renaissance-Skizzenbüchern, Piranesi-Ruine als Horizont. */
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
@@ -7,13 +8,15 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
 
 :root{
-  --paper:#fff;
-  --ink:#1b2430;
-  --ultramarin:#24508c;   /* tiefes Blau aus den Schatten der Objekte */
-  --azur:#8fb3d9;
-  --ocker:#b8894a;
-  --muted:#6b7480;
-  --line:rgba(27,36,48,.14);
+  --paper:#f4efe6;        /* Pergament */
+  --paper-2:#ece4d6;
+  --ink:#1d2330;
+  --sepia:#4e3e2e;
+  --ultramarin:#24508c;
+  --ocker:#a87a3d;
+  --gold:#c39a5a;
+  --muted:#6f6a62;
+  --line:rgba(78,62,46,.22);
   --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Inter Tight",system-ui,sans-serif;
   --maxw:1240px;
@@ -21,103 +24,110 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* canvas grain over everything, very quiet */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* small caps label */
-.label{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.num{font:italic 500 20px/1 var(--serif);color:var(--ocker);letter-spacing:.02em;text-transform:none}
-
+.label{font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.num{font:italic 500 26px/1 var(--serif);color:var(--ocker)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(46px,6.2vw,92px);line-height:.98}
 h1 em,h2 em{font-style:italic;color:var(--ultramarin)}
 h2{font-size:clamp(36px,4.4vw,62px);line-height:1.02}
 h3{font-size:30px;line-height:1.1}
 p{margin:0}
 
-/* buttons: plain, engraved feel */
-.btn{display:inline-flex;align-items:center;gap:.7em;padding:15px 26px;border:1px solid var(--ink);border-radius:999px;
-  font:500 15px/1 var(--sans);text-decoration:none;color:var(--ink);background:transparent;transition:background .2s,color .2s}
-.btn:hover{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:16px 28px;border:1px solid var(--ink);border-radius:999px;
+  font:500 15px/1 var(--sans);text-decoration:none;color:var(--ink);background:transparent;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--ink);color:var(--paper)}
 .btn.solid{background:var(--ultramarin);border-color:var(--ultramarin);color:#fff}
 .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
 .link{font:italic 500 21px/1 var(--serif);color:var(--ultramarin);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.top{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.88);backdrop-filter:blur(10px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
-.brand{display:flex;align-items:center;gap:12px;font:500 26px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:12px;font:500 26px/1 var(--serif);text-decoration:none}
 .brand img{width:26px;height:26px}
 .nav{display:flex;gap:38px}
 .nav a{text-decoration:none;font-size:15px;color:var(--muted)}
 .nav a span{font:italic 500 17px var(--serif);color:var(--ocker);margin-right:6px}
 .nav a:hover{color:var(--ink)}
 
-/* hero */
-.hero{position:relative;padding:56px 0 40px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px}
-.hero-copy{padding-bottom:20px;position:relative;z-index:2}
-.hero-copy .label{display:block;margin-bottom:34px}
-.hero-lead{max-width:34em;margin:34px 0 40px;font-size:19px;color:#3a4552}
+/* ---------------- hero: a window into a painted world ---------------- */
+.hero{position:relative;padding:30px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(30px,5vw,90px);align-items:center;min-height:min(800px,calc(100vh - 84px))}
+.hero-copy{position:relative;z-index:3}
+.hero-copy .label{display:block;margin-bottom:30px}
+.hero h1{font-size:clamp(44px,6vw,90px);line-height:.95;letter-spacing:-.02em}
+.hero h1 span,.hero h1 em{display:block;white-space:nowrap}
+.hero-lead{max-width:27em;margin:34px 0 42px;font-size:19px;color:#3d4350}
 .hero-ctas{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.hero-art{display:block;position:relative;margin:0}
-.hero-art img{width:min(100%,470px);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(36,80,140,.10))}
-.caption{font:italic 400 15px/1.35 var(--serif);color:var(--muted)}
-.hero-art .caption{position:absolute;right:0;bottom:40px;max-width:15em;text-align:right}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:40px 0 0}
+
+.stage{position:relative;height:min(720px,82vh);display:flex;justify-content:center}
+.geo{position:absolute;left:-14%;top:-6%;width:128%;height:110%;pointer-events:none;overflow:visible}
+.geo *{fill:none;stroke:var(--sepia);stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.5}
+.geo text{fill:var(--sepia);stroke:none;font:italic 15px var(--serif);opacity:.75}
+.geo .draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 4s cubic-bezier(.6,.1,.2,1) forwards}
+.geo .draw:nth-child(2n){animation-delay:.4s}.geo .draw:nth-child(3n){animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.window{position:relative;width:84%;height:100%;border-radius:999px 999px 6px 6px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--paper),0 0 0 10px rgba(168,122,61,.45),0 40px 80px -30px rgba(36,50,80,.45)}
+.sky{position:absolute;inset:-4%;background:url(img/himmel-ruisdael.jpg) 40% 30%/auto 112% no-repeat;
+  animation:drift 70s ease-in-out infinite alternate;will-change:background-position}
+@keyframes drift{from{background-position:18% 30%}to{background-position:70% 24%}}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(244,239,230,.3))}
+.bust{position:absolute;z-index:2;left:-8%;bottom:-9%;width:60%;filter:drop-shadow(0 30px 40px rgba(29,35,48,.3));will-change:transform}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:0;padding:0}
 .facts li{list-style:none;padding:22px 18px 0 0;font-size:14px;color:var(--muted)}
 .facts b{display:block;font:500 30px/1.1 var(--serif);color:var(--ink);margin-bottom:4px}
-.facts ul{padding:0;margin:0}
 
-/* sections */
+/* ---------------- sections ---------------- */
 section.s{padding:150px 0}
-.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:30px}
-.sec-head .num{font-size:26px}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:28px}
 .rule{border:0;border-top:1px solid var(--line);margin:0}
-
 .pair{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px);align-items:center}
 .pair.rev{grid-template-columns:7fr 5fr}
-.pair .txt p{margin-top:28px;font-size:19px;color:#3a4552;max-width:32em}
-.obj{display:flex;justify-content:center}
-.obj img{filter:drop-shadow(0 24px 34px rgba(36,80,140,.10))}
+.pair .txt p{margin-top:28px;font-size:19px;color:#3d4350;max-width:32em}
+.obj{display:flex;justify-content:center;position:relative}
+.obj img{position:relative;filter:drop-shadow(0 26px 30px rgba(29,35,48,.18))}
+/* a soft painted halo behind each object, like a niche */
+.obj::before{content:"";position:absolute;width:80%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(143,179,217,.32),rgba(143,179,217,0))}
+#problem .obj img{width:170px}
+#ablauf .obj img{width:min(100%,430px)}
+#zahlen .obj img{width:min(100%,460px)}
 
-/* problem: hourglass small and tall */
-#problem .obj img{width:150px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:80px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:80px 0 0;padding:0;border-top:1px solid var(--line)}
 .steps li{list-style:none;padding:30px 28px 0 0}
 .steps .roman{display:block;font:italic 500 54px/1 var(--serif);color:var(--ultramarin);margin-bottom:18px}
 .steps h3{font-size:24px;margin-bottom:10px}
-.steps p{font-size:15px;color:#4a5562}
-#ablauf .obj img{width:min(100%,430px)}
+.steps p{font-size:15px;color:#4d525c}
 
-/* numbers */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;padding:0;margin:44px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);padding:0;margin:44px 0 0}
 .stats li{list-style:none;padding:26px 30px 26px 0;border-top:1px solid var(--line)}
 .stats b{display:block;font:500 clamp(54px,5.6vw,84px)/1 var(--serif);color:var(--ultramarin);letter-spacing:-.02em}
 .stats .label{display:block;margin:10px 0 6px;color:var(--ink)}
-.stats p{font-size:15px;color:#4a5562}
-#zahlen .obj img{width:min(100%,470px)}
+.stats p{font-size:15px;color:#4d525c}
 .lessons{margin-top:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
 .lessons div{border-top:1px solid var(--ink);padding-top:22px}
 .lessons h3{font-style:italic;font-size:28px;margin-bottom:10px}
-.lessons p{font-size:15px;color:#4a5562}
+.lessons p{font-size:15px;color:#4d525c}
 .note{margin-top:34px;font:italic 16px var(--serif);color:var(--muted)}
 
-/* services */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,64px);margin-top:70px}
 .card .art{height:300px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:34px}
-.card .art img{max-height:100%;width:auto;filter:drop-shadow(0 20px 26px rgba(36,80,140,.10))}
+.card .art img{max-height:100%;width:auto}
 .card h3{margin-bottom:12px}
-.card p{font-size:15.5px;color:#4a5562}
+.card p{font-size:15.5px;color:#4d525c}
 .card .tag{display:inline-block;margin-top:20px;font:italic 500 18px var(--serif);color:var(--ocker)}
 
-/* finder */
-.finder{background:linear-gradient(#fff,#f6f8fb)}
+.finder{background:var(--paper-2)}
 .finder-box{margin-top:60px;max-width:900px}
 .pains{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .pains label{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line);cursor:pointer;font-size:16px}
@@ -130,37 +140,66 @@ section.s{padding:150px 0}
 .finder-foot span{font:italic 18px var(--serif);color:var(--muted)}
 .finder-note{margin-top:18px;font-size:13px;color:var(--muted)}
 
-/* faq */
 .faq{margin-top:50px;border-bottom:1px solid var(--line)}
 .faq details{border-top:1px solid var(--line);padding:24px 0}
 .faq summary{list-style:none;cursor:pointer;font:500 26px/1.2 var(--serif);display:flex;justify-content:space-between;gap:20px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--sans);font-weight:300;color:var(--ocker)}
 .faq details[open] summary::after{content:"−"}
-.faq p{margin-top:14px;max-width:44em;color:#4a5562}
+.faq p{margin-top:14px;max-width:44em;color:#4d525c}
 
-/* contact */
-.cta{padding:150px 0 120px;text-align:center}
-.cta .obj img{width:min(100%,560px);margin:0 auto 40px}
-.cta h2{font-size:clamp(44px,6vw,86px)}
-.cta .row{display:flex;justify-content:center;gap:28px;margin-top:44px;align-items:center;flex-wrap:wrap}
-.cta .small{margin-top:26px;color:var(--muted);font-size:15px}
+/* ---------------- closing: a cartouche in the clouds ---------------- */
+.heaven{position:relative;padding:190px 0 150px;overflow:hidden}
+.heaven .clouds{position:absolute;inset:-6% -2%;background:url(img/wolken-cole.jpg) 50% 45%/cover no-repeat;
+  animation:drift2 80s ease-in-out infinite alternate}
+@keyframes drift2{from{transform:scale(1.04) translateX(-1.5%)}to{transform:scale(1.08) translateX(1.5%)}}
+.heaven::before,.heaven::after{content:"";position:absolute;left:0;right:0;height:200px;z-index:1;pointer-events:none}
+.heaven::before{top:0;background:linear-gradient(var(--paper),rgba(244,239,230,0))}
+.heaven::after{bottom:0;background:linear-gradient(rgba(244,239,230,0),var(--paper))}
+.cartouche{position:relative;z-index:2;max-width:820px;margin:0 auto;background:var(--paper);text-align:center;
+  padding:200px 60px 64px;border-radius:300px 300px 8px 8px;
+  box-shadow:0 0 0 1px var(--gold),0 0 0 8px var(--paper),0 0 0 9px rgba(168,122,61,.45),0 50px 90px -40px rgba(20,30,60,.55)}
+.cartouche .ink{position:absolute;left:50%;top:-80px;transform:translateX(-50%);width:min(60%,400px);filter:drop-shadow(0 22px 26px rgba(29,35,48,.25))}
+.cartouche .sec-head{justify-content:center}
+.cartouche h2{font-size:clamp(40px,5vw,72px)}
+.cartouche .row{display:flex;justify-content:center;gap:28px;margin-top:40px;align-items:center;flex-wrap:wrap}
+.cartouche .small{margin-top:24px;color:var(--muted);font-size:15px}
 
-footer{border-top:1px solid var(--line);padding:50px 0 60px;font-size:14px;color:var(--muted)}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+/* ---------------- footer: inscription frieze over the ruins ---------------- */
+.frieze{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:20px 0}
+.frieze div{display:inline-block;animation:run 70s linear infinite;font:500 clamp(28px,3.4vw,46px)/1 var(--serif);letter-spacing:.22em;color:var(--sepia)}
+.frieze span{color:var(--ocker);margin:0 .5em}
+@keyframes run{to{transform:translateX(-50%)}}
+footer{position:relative;padding:70px 0 0;font-size:14px;color:var(--muted);overflow:hidden}
+footer .wrap{position:relative;z-index:2;display:grid;grid-template-columns:2fr 1fr;gap:40px}
 footer .brand{margin-bottom:16px;color:var(--ink)}
 footer p+p{margin-top:8px}
 footer .credit{font:italic 15px/1.4 var(--serif)}
+.ruin{position:relative;margin-top:-10px;height:clamp(260px,36vw,560px);
+  background:url(img/ruine-piranesi.webp) 50% 100%/cover no-repeat;opacity:.6;
+  -webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .sky,.heaven .clouds,.frieze div{animation:none}
+  .geo .draw{animation:none;stroke-dashoffset:0}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
 
 @media (max-width:900px){
   .nav{display:none}
-  .hero .wrap,.pair,.pair.rev{grid-template-columns:1fr}
-  .hero-art{order:-1}.hero-art img{width:68%;margin-bottom:0}.hero-art .caption{display:none}
-  .hero-copy{padding-bottom:30px}
+  .top .btn{padding:11px 16px;font-size:13px}
+  .hero-grid,.pair,.pair.rev{grid-template-columns:1fr}
+  .hero-grid{min-height:0}
+  .stage{height:500px;order:-1;margin:10px 0 50px}
+  .plate{display:none}
   .facts,.steps{grid-template-columns:1fr 1fr}
   .cards,.lessons{grid-template-columns:1fr}
   .pains{grid-template-columns:1fr}
   section.s{padding:100px 0}
   footer .wrap{grid-template-columns:1fr}
   .pair.rev .obj{order:-1}
+  .cartouche{padding:130px 24px 48px;border-radius:200px 200px 8px 8px}
 }

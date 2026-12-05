@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ylva Labs – Neue Kunden für Video- und Content-Dienstleister (Stilvariante Öl)</title>
+<title>Ylva Labs – Neue Kunden für Dienstleister (Stilvariante Öl)</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/himmel-ruisdael.jpg">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="oel.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body data-contact="info@ylvalabs.de">
 
@@ -24,24 +26,39 @@
 </header>
 
 <main>
+  <!-- Hero: short claim on the left, a window into a painted sky on the right -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="label">Ylva Labs · LinkedIn-Terminservice</span>
-        <h1>Neue Kunden für <em>Video- und Content-Dienstleister.</em></h1>
-        <p class="hero-lead">Ihr dreht, schneidet und gestaltet. Wir kümmern uns darum, dass neue Kunden dazukommen: Wir finden passende Firmen auf LinkedIn, schreiben sie persönlich an, fassen nach und legen euch fertige Erstgespräche in den Kalender.</p>
+        <span class="label">LinkedIn-Terminservice · für Video- und Content-Agenturen</span>
+        <h1><span>Neue Kunden</span> <em>für Dienstleister.</em></h1>
+        <p class="hero-lead">Wir schreiben passende Firmen persönlich an und legen euch die Erstgespräche in den Kalender.</p>
         <div class="hero-ctas">
           <a class="btn solid" href="#anfrage">Pilotpartner werden →</a>
           <a class="link" href="#zahlen">Die Zahlen ansehen</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="img/buste.webp" alt="" width="707" height="1100">
-        <figcaption class="caption">Handwerk braucht Ruhe.<br>Die Akquise übernehmen wir.</figcaption>
-      </figure>
+
+      <div class="stage" aria-hidden="true">
+        <!-- construction drawing, as in a Renaissance sketchbook -->
+        <svg class="geo" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet">
+          <circle class="draw" cx="400" cy="330" r="345"/>
+          <rect class="draw" x="55" y="-15" width="690" height="690"/>
+          <path class="draw" d="M55 -15 L745 675 M745 -15 L55 675"/>
+          <path class="draw" d="M400 -40 V900 M-20 790 H820"/>
+          <circle class="draw" cx="400" cy="330" r="236"/>
+          <path class="draw" d="M96 120 a60 60 0 1 0 0.1 0 M36 120 H156 M96 60 V180"/>
+          <path class="draw" d="M690 820 q60 -40 110 0"/>
+          <path class="draw" d="M80 790 v12 M160 790 v12 M240 790 v12 M320 790 v12 M480 790 v12 M560 790 v12 M640 790 v12 M720 790 v12"/>
+          <text x="40" y="70">A</text><text x="752" y="70">B</text><text x="410" y="22">C</text>
+          <text x="690" y="880">fig. I</text>
+        </svg>
+        <div class="window"><div class="sky"></div></div>
+        <img class="bust" src="img/buste.webp" alt="" width="843" height="1300">
+      </div>
     </div>
     <div class="wrap">
-      <ul class="facts" style="padding:0">
+      <ul class="facts">
         <li><b>Rund 30 %</b>Antwortquote</li>
         <li><b>Jede Nachricht</b>von Menschen geprüft</li>
         <li><b>Fester</b>Monatspreis</li>
@@ -52,8 +69,8 @@
 
   <section class="s" id="problem">
     <div class="wrap pair">
-      <div class="obj"><img src="img/sanduhr.webp" alt="" width="366" height="1100"></div>
-      <div class="txt">
+      <div class="obj rv"><img src="img/sanduhr.webp" alt="" width="381" height="1100"></div>
+      <div class="txt rv">
         <div class="sec-head"><span class="num">I.</span><span class="label">Das Problem</span></div>
         <h2>Gute Arbeit allein bringt keine <em>planbaren</em> Anfragen.</h2>
         <p>Die meisten Agenturen und Freelancer leben von Empfehlungen. Das klappt, bis es plötzlich ruhig wird. Akquise neben laufenden Projekten kostet Drehzeit, und genau dafür fehlt meistens die Ruhe. Das übernehmen wir: regelmäßig, persönlich und messbar.</p>
@@ -61,21 +78,21 @@
     </div>
   </section>
 
-  <section class="s" id="ablauf" style="padding-top:40px">
+  <section class="s" id="ablauf" style="padding-top:20px">
     <div class="wrap">
       <div class="pair rev">
-        <div class="txt">
+        <div class="txt rv">
           <div class="sec-head"><span class="num">II.</span><span class="label">So läuft’s</span></div>
           <h2>Ihr sagt, wen ihr sucht. <em>Wir liefern die Gespräche.</em></h2>
           <p>Ihr gebt uns eure Wunschkunden, euren LinkedIn-Zugang und euren Kalender. Den Rest erledigen wir mit unserer eigenen Software im Hintergrund, und ein Mensch schaut auf jede Nachricht, bevor sie rausgeht.</p>
         </div>
-        <div class="obj"><img src="img/astrolabium.webp" alt="" width="793" height="1076"></div>
+        <div class="obj rv"><img src="img/astrolabium.webp" alt="" width="808" height="1100"></div>
       </div>
       <ol class="steps">
-        <li><span class="roman">i</span><h3>Zielgruppe festlegen</h3><p>Im Erstgespräch klären wir, welche Firmen zu euch passen: Branche, Größe, Region, Ansprechpartner.</p></li>
-        <li><span class="roman">ii</span><h3>Passende Firmen finden</h3><p>Wir suchen auf LinkedIn und sortieren aus, was nicht passt. Ihr seht vorab, wen wir anschreiben.</p></li>
-        <li><span class="roman">iii</span><h3>Persönlich anschreiben</h3><p>Vernetzen, Erstnachricht, Nachfassen. Jede Nachricht ist auf die Firma zugeschnitten, keine Massenmails.</p></li>
-        <li><span class="roman">iv</span><h3>Termin im Kalender</h3><p>Wer Interesse hat, bekommt einen Termin bei euch. Ihr führt nur noch das Gespräch.</p></li>
+        <li class="rv"><span class="roman">i</span><h3>Zielgruppe festlegen</h3><p>Im Erstgespräch klären wir, welche Firmen zu euch passen: Branche, Größe, Region, Ansprechpartner.</p></li>
+        <li class="rv"><span class="roman">ii</span><h3>Passende Firmen finden</h3><p>Wir suchen auf LinkedIn und sortieren aus, was nicht passt. Ihr seht vorab, wen wir anschreiben.</p></li>
+        <li class="rv"><span class="roman">iii</span><h3>Persönlich anschreiben</h3><p>Vernetzen, Erstnachricht, Nachfassen. Jede Nachricht ist auf die Firma zugeschnitten, keine Massenmails.</p></li>
+        <li class="rv"><span class="roman">iv</span><h3>Termin im Kalender</h3><p>Wer Interesse hat, bekommt einen Termin bei euch. Ihr führt nur noch das Gespräch.</p></li>
       </ol>
     </div>
   </section>
@@ -83,8 +100,8 @@
   <section class="s" id="zahlen">
     <div class="wrap">
       <div class="pair">
-        <div class="obj"><img src="img/himmelsglobus.webp" alt="" width="762" height="903"></div>
-        <div class="txt">
+        <div class="obj rv"><img src="img/himmelsglobus.webp" alt="" width="928" height="1100"></div>
+        <div class="txt rv">
           <div class="sec-head"><span class="num">III.</span><span class="label">Zahlen</span></div>
           <h2>Keine Versprechen. <em>Echte Zahlen</em> aus dem Betrieb.</h2>
           <p>So läuft unsere Software bei einem aktuellen Kunden, einem B2B-Dienstleister mit Zielgruppe im DACH-Raum. Gemessen seit Oktober 2026, Stand Ende November.</p>
@@ -96,7 +113,7 @@
           </ul>
         </div>
       </div>
-      <div class="lessons">
+      <div class="lessons rv">
         <div><h3>Länger wirkt.</h3><p>Nachrichten über 1.000 Zeichen bekommen doppelt so oft eine Antwort wie kurze.</p></div>
         <div><h3>Keine Frage zum Schluss.</h3><p>Ohne Frage am Ende antworten mehr als doppelt so viele.</p></div>
         <div><h3>Nachfassen lohnt sich.</h3><p>Rund 40 % aller Antworten kommen erst beim Nachfassen.</p></div>
@@ -111,20 +128,20 @@
       <div class="sec-head"><span class="num">IV.</span><span class="label">Leistungen</span></div>
       <h2>Was wir für euch <em>übernehmen.</em></h2>
       <div class="cards">
-        <article class="card">
-          <div class="art"><img src="img/hand.webp" alt="" width="1100" height="707"></div>
+        <article class="card rv">
+          <div class="art obj"><img src="img/hand.webp" alt="" width="1100" height="707"></div>
           <h3>LinkedIn-Terminservice</h3>
           <p>Suchen, anschreiben, nachfassen, Termin legen. Als Dienstleistung zum festen Monatspreis, mit Übersicht, was gerade passiert.</p>
           <span class="tag">Neue Kunden</span>
         </article>
-        <article class="card">
-          <div class="art"><img src="img/spiegel.webp" alt="" width="569" height="1100"></div>
+        <article class="card rv">
+          <div class="art obj"><img src="img/spiegel.webp" alt="" width="569" height="1100"></div>
           <h3>Websites</h3>
           <p>Damit Interessenten nach dem ersten Kontakt sehen, was ihr könnt: modern, schnell auf dem Handy und bei Google sichtbar.</p>
           <span class="tag">Gefunden werden</span>
         </article>
-        <article class="card">
-          <div class="art"><img src="img/globusuhr.webp" alt="" width="695" height="1038"></div>
+        <article class="card rv">
+          <div class="art obj"><img src="img/globusuhr.webp" alt="" width="737" height="1100"></div>
           <h3>Software und KI-Helfer</h3>
           <p>Programme und Automationen genau für euren Ablauf, zum Beispiel für Anfragen, Angebote oder Projektplanung.</p>
           <span class="tag">Zeit sparen</span>
@@ -137,7 +154,7 @@
     <div class="wrap">
       <div class="sec-head"><span class="num">V.</span><span class="label">Anfrage</span></div>
       <h2>Wie kommen bei euch <em>neue Kunden</em> rein?</h2>
-      <p style="margin-top:24px;max-width:40em;font-size:18px;color:#3a4552">Kreuzt an, was passt, oder schreibt es in euren Worten. Daraus wird eine kurze E-Mail, die ihr nur noch abschicken müsst. Wir melden uns für 15 Minuten am Telefon. Unverbindlich und noch kein Auftrag.</p>
+      <p style="margin-top:24px;max-width:40em;font-size:18px;color:#3d4350">Kreuzt an, was passt, oder schreibt es in euren Worten. Daraus wird eine kurze E-Mail, die ihr nur noch abschicken müsst. Wir melden uns für 15 Minuten am Telefon. Unverbindlich und noch kein Auftrag.</p>
       <form class="finder-box" id="finder" onsubmit="return false">
         <fieldset class="pains">
           <legend class="sr-only">Wie ihr heute an neue Kunden kommt</legend>
@@ -173,37 +190,58 @@
     </div>
   </section>
 
-  <section class="cta" id="kontakt">
+  <!-- Closing: a cartouche held up in a painted sky -->
+  <section class="heaven" id="kontakt">
+    <div class="clouds" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="obj"><img src="img/tintenfass.webp" alt="" width="1100" height="640"></div>
-      <div class="sec-head" style="justify-content:center"><span class="num">VII.</span><span class="label">Kontakt</span></div>
-      <h2>Ihr macht die Projekte.<br><em>Wir holen die Gespräche.</em></h2>
-      <div class="row">
-        <a class="btn solid" href="mailto:info@ylvalabs.de?subject=Anfrage%20LinkedIn-Terminservice">15 Minuten sprechen →</a>
-        <a class="link" href="#anfrage">Erst ankreuzen, was passt</a>
+      <div class="cartouche rv">
+        <img class="ink" src="img/tintenfass.webp" alt="" width="1100" height="640">
+        <div class="sec-head"><span class="num">VII.</span><span class="label">Kontakt</span></div>
+        <h2>Ihr macht die Projekte.<br><em>Wir holen die Gespräche.</em></h2>
+        <div class="row">
+          <a class="btn solid" href="mailto:info@ylvalabs.de?subject=Anfrage%20LinkedIn-Terminservice">15 Minuten sprechen →</a>
+          <a class="link" href="#anfrage">Erst ankreuzen, was passt</a>
+        </div>
+        <p class="small">Oder direkt an <a href="mailto:info@ylvalabs.de">info@ylvalabs.de</a>. Kostenlos, unverbindlich und noch kein Auftrag.</p>
       </div>
-      <p class="small">Oder direkt an <a href="mailto:info@ylvalabs.de">info@ylvalabs.de</a>. Kostenlos, unverbindlich und noch kein Auftrag.</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="frieze" aria-hidden="true"><div>NEVE KVNDEN FÜR DIENSTLEISTER<span>·</span>PERSÖNLICH ÜBER LINKEDIN<span>·</span>JEDE NACHRICHT GEPRÜFT<span>·</span>NEVE KVNDEN FÜR DIENSTLEISTER<span>·</span>PERSÖNLICH ÜBER LINKEDIN<span>·</span>JEDE NACHRICHT GEPRÜFT<span>·</span></div></div>
+  <div class="wrap" style="margin-top:60px">
     <div>
       <a href="./" class="brand"><img src="../assets/icons/mark.svg" alt="">Ylva Labs</a>
       <p>Wir sind ein junges KI-Lab aus Angeln. Mit eigener Software übernehmen wir für Video- und Content-Dienstleister im DACH-Raum das LinkedIn-Outreach bis zum fertigen Erstgespräch.</p>
       <p>info@ylvalabs.de · Pommerby, Schleswig-Holstein · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p>
     </div>
-    <p class="credit">Bildmotive: eigene Übermalungen gemeinfreier Objekte aus dem Metropolitan Museum of Art (Open Access, CC0) – Büste eines Jünglings, Sanduhr, Astrolabium (1462), Himmelsglobus, Himmelsglobus mit Uhrwerk (1579), Marmorhand mit Schriftrolle, Spiegel, Tintenfass.</p>
+    <p class="credit">Bildmotive: eigene Übermalungen gemeinfreier Werke aus dem Metropolitan Museum of Art (Open Access, CC0): Jacob van Ruisdael, Weizenfelder (um 1670); Thomas Cole, Wolken (um 1838); G. B. Piranesi, Arco di Tito (um 1760); dazu Büste, Sanduhr, Astrolabium (1462), Himmelsglobus, Globusuhr (1579), Marmorhand, Spiegel, Tintenfass.</p>
   </div>
+  <div class="ruin" aria-hidden="true"></div>
 </footer>
 
 <script>
 (function(){
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // the bust and the sky move a little against each other: depth in the hero
+  var stage=document.querySelector('.stage'),bust=document.querySelector('.bust'),win=document.querySelector('.window');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(stage&&!calm&&matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',function(e){
+      var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      bust.style.transform='translate('+(x*-18)+'px,'+(y*-10)+'px)';
+      win.style.transform='translate('+(x*8)+'px,'+(y*5)+'px)';
+    },{passive:true});
+  }
+
+  // finder: build the mail from the ticks
   var f=document.getElementById('finder'); if(!f) return;
-  var boxes=f.querySelectorAll('input[type=checkbox]'), other=document.getElementById('finder-other'),
-      count=document.getElementById('finder-count'), send=document.getElementById('finder-send'),
-      to=document.body.dataset.contact;
+  var boxes=f.querySelectorAll('input[type=checkbox]'),other=document.getElementById('finder-other'),
+      count=document.getElementById('finder-count'),send=document.getElementById('finder-send'),to=document.body.dataset.contact;
   function upd(){
     var picked=[].filter.call(boxes,function(b){return b.checked}).map(function(b){return '- '+b.value});
     if(other.value.trim()) picked.push('- '+other.value.trim());
