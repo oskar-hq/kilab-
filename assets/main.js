@@ -600,45 +600,6 @@
     update();
   }
 
-  /* ---------- Portfolio: load the live site only on wide screens, near the viewport ---------- */
-  const frame = document.getElementById('safari-frame');
-  if (frame && !small) {
-    new IntersectionObserver(([e], obs) => {
-      if (!e.isIntersecting) return;
-      frame.src = frame.dataset.src;
-      obs.disconnect();
-    }, { rootMargin: '400px' }).observe(frame);
-  }
-
-  /* ---------- Portfolio: centre the Safari window once you start using it ---------- */
-  const safari = document.querySelector('.safari');
-  if (safari && !small) {
-    let autoScrolling = false;
-    const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const centre = () => {
-      const r = safari.getBoundingClientRect();
-      const target = scrollY + r.top - Math.max(0, (innerHeight - r.height) / 2);
-      const from = scrollY, dist = target - from;
-      if (autoScrolling || Math.abs(dist) < 12) return;
-      if (reduce) { scrollTo(0, target); return; }
-      autoScrolling = true;
-      const dur = Math.min(900, 380 + Math.abs(dist) * 0.9), t0s = performance.now();
-      const stop = () => { autoScrolling = false; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
-      addEventListener('wheel', stop, { passive: true });
-      addEventListener('touchstart', stop, { passive: true });
-      const stepScroll = ts => {
-        if (!autoScrolling) return;
-        const k = Math.min(1, (ts - t0s) / dur);
-        scrollTo({ top: from + dist * easeInOut(k), behavior: 'instant' });
-        if (k < 1) requestAnimationFrame(stepScroll); else stop();
-      };
-      requestAnimationFrame(stepScroll);
-    };
-    safari.addEventListener('mouseenter', centre);
-    safari.addEventListener('pointerdown', centre);
-    safari.addEventListener('focusin', centre);
-  }
-
   /* ---------- Sticky CTA on mobile, shown once the hero is out of view ---------- */
   // Hidden again while the enquiry form or the contact block is on screen: it would only point at itself.
   const sticky = document.getElementById('sticky-cta');
