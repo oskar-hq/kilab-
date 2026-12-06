@@ -72,8 +72,8 @@
   const $ = id => document.getElementById(id);
   let at = 0, text = '';
   const objs = [...dlg.querySelectorAll('.q-obj')];
-  const caps = ['Erzählt uns kurz, wer ihr seid.', 'Wir passen den Aufwand an euch an.', 'Wo sucht ihr heute nach Kunden?',
-    'Sagt uns, wen wir finden sollen.', 'Nur noch, wie wir euch erreichen.', 'Danke. Den Rest erledigen wir.'];
+  const caps = ['Erzählt uns, was ihr sucht.', 'Und kurz, wer ihr seid.', 'Wir passen den Aufwand an euch an.',
+    'Sagt uns, wen ihr erreichen wollt.', 'Nur noch, wie wir euch erreichen.', 'Danke. Den Rest erledigen wir.'];
 
   const show = i => {
     at = i;
@@ -113,7 +113,7 @@
   };
 
   const summary = () => {
-    const f = form.elements, lines = ['Hallo Ylva Labs,', '', 'hier unsere Kurzanfrage zum LinkedIn-Terminservice:', ''];
+    const f = form.elements, lines = ['Hallo Ylva Labs,', '', 'hier unsere Kurzanfrage:', ''];
     steps.slice(0, questions - 1).forEach(s => lines.push(`${s.dataset.name}: ${valuesOf(s).join(', ')}`));
     lines.push('', `Name: ${f.name.value.trim()}`);
     if (f.firma.value.trim()) lines.push(`Firma: ${f.firma.value.trim()}`);
@@ -131,7 +131,7 @@
       text = summary();
       $('q-sum').textContent = text;
       const to = document.body.dataset.contact;
-      $('q-mail').href = `mailto:${to}?subject=${encodeURIComponent('Anfrage LinkedIn-Terminservice')}&body=${encodeURIComponent(text)}`;
+      $('q-mail').href = `mailto:${to}?subject=${encodeURIComponent('Anfrage über ylvalabs.de')}&body=${encodeURIComponent(text)}`;
     }
     show(at + 1);
   });
