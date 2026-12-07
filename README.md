@@ -6,6 +6,11 @@ ausgeliefert über GitHub Pages vom Branch `claude/inspiring-babbage-yy5mi9`.
 
 Die Zahlen im Abschnitt „III. Zahlen“ stammen anonymisiert aus dem Outreach-Cockpit eines aktuellen Kunden (Stand Ende November 2026).
 
+Der Block „Und bei uns selbst“ lädt seit 07.12.2026 die eigenen Zahlen live aus dem Outreach-Cockpit
+(`https://system.ylvalabs.de/api/public/stats`, `assets/site.js`). Das Cockpit macht alle 14 Tage einen Stand und
+veröffentlicht nur Verbesserungen (Einstellungen → Server und Anmeldung → „Zahlen auf der Webseite“). Antwortet es
+nicht oder ist das Veröffentlichen aus, bleiben die festen Werte im HTML stehen – die also ab und zu von Hand nachziehen.
+
 ## Struktur
 
 ```
