@@ -37,43 +37,6 @@
   }), { threshold: .6 });
   document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
 
-  // Eigene Zahlen live aus dem Outreach-Cockpit (07.12.): alle 14 Tage ein neuer Stand, veröffentlicht werden nur
-  // Verbesserungen. Antwortet das Cockpit nicht (oder ist das Veröffentlichen aus), bleiben die festen Werte stehen.
-  const live = document.querySelector('[data-live-stats]');
-  if (live && window.fetch && window.AbortController) {
-    const ctl = new AbortController();
-    setTimeout(() => ctl.abort(), 5000);
-    const slot = name => live.querySelector(`[data-live="${name}"]`);
-    const num = (name, value, suffix) => {
-      const el = slot(name);
-      if (!el || !Number.isFinite(value)) return;
-      el.dataset.count = String(value);
-      el.textContent = fmt(value) + suffix;
-    };
-    const text = (name, value) => { const el = slot(name); if (el) el.textContent = value; };
-    const day = ms => new Date(ms).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-    const month = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-    fetch('https://system.ylvalabs.de/api/public/stats', { signal: ctl.signal, credentials: 'omit' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(s => {
-        if (!s || !s.updatedAt) return;
-        if (s.acceptRate) {
-          num('acceptRate', s.acceptRate.percent, ' %');
-          text('acceptText', `${fmt(s.acceptRate.count)} von ${fmt(s.acceptRate.of)} angefragten Entscheidern haben die Anfrage angenommen.`);
-        }
-        if (s.replyRate) {
-          num('replyRate', s.replyRate.percent, ' %');
-          text('replyText', `${fmt(s.replyRate.count)} Antworten auf ${fmt(s.replyRate.of)} persönliche Erstnachrichten.`);
-        }
-        if (s.meetings && s.replies) {
-          num('meetings', s.meetings.value, '');
-          text('meetingsText', `aus ${fmt(s.replies.value)} Antworten${s.since ? ` seit ${month(s.since)}` : ''}.`);
-        }
-        text('stand', `Stand ${day(s.updatedAt)}.`);
-      })
-      .catch(() => {});
-  }
-
   // Scroll depth: the hero painting sinks back, the niche sky drifts, the ruin rises
   const heroCopy = document.querySelector('.hero-copy');
   const nicheBg = document.querySelector('.niche .bg');

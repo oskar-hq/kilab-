@@ -1,0 +1,33 @@
+# Eigene LinkedIn-Zahlen aus dem Outreach-Cockpit täglich in die Seite schreiben (tools/zahlen.py).
+# Besucher verbinden sich so nur mit GitHub Pages, nie mit dem Cockpit (Datenschutzerklärung bleibt richtig).
+name: Zahlen aktualisieren
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zahlen
+  cancel-in-progress: false
+
+jobs:
+  zahlen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Zahlen holen und eintragen
+        run: python3 tools/zahlen.py index.html
+      - name: Speichern, wenn sich etwas geändert hat
+        run: |
+          if git diff --quiet; then echo "Nichts zu tun."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Zahlen aus dem Outreach-Cockpit aktualisiert"
+          git push
