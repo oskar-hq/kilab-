@@ -6,6 +6,13 @@ ausgeliefert über GitHub Pages vom Branch `claude/inspiring-babbage-yy5mi9`.
 
 Die Zahlen im Abschnitt „III. Zahlen“ stammen anonymisiert aus dem Outreach-Cockpit eines aktuellen Kunden (Stand Ende November 2026).
 
+Der Block „Und bei uns selbst“ zeigt seit 08.12.2026 die eigenen Zahlen aus dem Outreach-Cockpit. Eine GitHub Action
+(`.github/workflows/zahlen.yml`, täglich und von Hand startbar) holt sie über `tools/zahlen.py` von
+`https://system.ylvalabs.de/api/public/stats` und schreibt sie fest in `index.html` (Elemente mit `data-live="…"`).
+Besucher verbinden sich deshalb nie mit dem Cockpit – die Datenschutzerklärung („nur Hosting“) bleibt richtig. Das
+Cockpit macht alle 14 Tage einen Stand und veröffentlicht nur Verbesserungen (Einstellungen → Server und Anmeldung →
+„Zahlen auf der Webseite“). Antwortet es nicht oder ist das Veröffentlichen aus, ändert die Action nichts.
+
 ## Struktur
 
 ```
@@ -18,6 +25,7 @@ robots.txt, sitemap.xml
 site.webmanifest
 assets/site.css       Gestaltung und Animationen (Kommentar oben im CSS erklärt Idee, Farben, Schrift)
 assets/site.js        Intro, Scroll-Tiefe, Einblenden, Hochzählen, Anfrage-Quiz
+tools/zahlen.py       Eigene Zahlen aus dem Cockpit in index.html schreiben (GitHub Action, täglich)
 assets/img/           Übermalte Motive, alle gemeinfrei (Met Museum Open Access, CC0)
 assets/brand/         Wortmarke „YLVA“ (ylva.svg) und „YLVA LABS“ (ylva-labs.svg)
 assets/icons/         App-Icons und Vorschaubild für Link-Vorschauen (og-image.jpg)
