@@ -35,8 +35,8 @@ def monat(iso: str) -> str:
     return f'{MONATE[int(mon) - 1]} {jahr}'
 
 
-def setze(seite: str, name: str, text: str, count: int | None = None) -> str:
-    """Inhalt des Elements mit data-live="name" ersetzen (und data-count, wenn angegeben)."""
+def setze(seite: str, name: str, text: str, count: int | None = None, suffix: str | None = None) -> str:
+    """Inhalt des Elements mit data-live="name" ersetzen (und data-count/data-suffix, wenn angegeben)."""
     muster = re.compile(r'(<(\w+)\b[^>]*\bdata-live="' + re.escape(name) + r'"[^>]*>)(.*?)(</\2>)', re.S)
     treffer = muster.search(seite)
     if not treffer:
@@ -44,7 +44,39 @@ def setze(seite: str, name: str, text: str, count: int | None = None) -> str:
     start = treffer.group(1)
     if count is not None:
         start = re.sub(r'data-count="[^"]*"', f'data-count="{count}"', start)
+    if suffix is not None:
+        start = re.sub(r'data-suffix="[^"]*"', f'data-suffix="{html.escape(suffix)}"', start)
     return seite[: treffer.start()] + start + html.escape(text, quote=False) + treffer.group(4) + seite[treffer.end() :]
+
+
+def kunde(seite: str, k: dict | None) -> str:
+    """Abschnitt „III. Zahlen“: anonyme Kundenzahlen (08.12.). Ohne Stand bleibt alles, wie es ist."""
+    if not k or not k.get('updatedAt'):
+        return seite
+    if k.get('requests'):
+        n = k['requests']['value']
+        # Große Zahlen auf Hunderter abrunden („1.100+“), kleine genau.
+        if n >= 200:
+            seite = setze(seite, 'kundeRequests', f'{zahl(n // 100 * 100)}+', n // 100 * 100, '+')
+        else:
+            seite = setze(seite, 'kundeRequests', zahl(n), n, '')
+    if k.get('acceptRate'):
+        r = k['acceptRate']
+        seite = setze(seite, 'kundeAcceptRate', f"{r['percent']} %", r['percent'])
+        neue = r['count']
+        text = f'Über {zahl(neue // 100 * 100)} neue Kontakte.' if neue >= 100 else f'{zahl(neue)} neue Kontakte.'
+        seite = setze(seite, 'kundeAcceptText', text)
+    if k.get('replyRate'):
+        r = k['replyRate']
+        seite = setze(seite, 'kundeReplyRate', f"{r['percent']} %", r['percent'])
+        seite = setze(seite, 'kundeReplyText', f"{zahl(r['count'])} Antworten auf {zahl(r['of'])} persönliche Nachrichten.")
+    if k.get('meetings') and k.get('replies'):
+        seite = setze(seite, 'kundeMeetings', zahl(k['meetings']['value']), k['meetings']['value'])
+        seit = f" seit {monat(k['since'])}" if k.get('since') else ''
+        seite = setze(seite, 'kundeMeetingsText', f"vereinbart, aus {zahl(k['replies']['value'])} Antworten{seit}.")
+    seit = f"Gemessen seit {monat(k['since'])}, " if k.get('since') else ''
+    stand = f"Stand {tag(k['updatedAt'])}."
+    return setze(seite, 'kundeStand', f'{seit}{stand}')
 
 
 def main() -> int:
@@ -75,6 +107,7 @@ def main() -> int:
         seit = f" seit {monat(s['since'])}" if s.get('since') else ''
         neu = setze(neu, 'meetingsText', f"aus {zahl(s['replies']['value'])} Antworten{seit}.")
     neu = setze(neu, 'stand', f"Stand {tag(s['updatedAt'])}.")
+    neu = kunde(neu, s.get('customer'))
 
     if neu == seite:
         print('Zahlen unverändert.')
