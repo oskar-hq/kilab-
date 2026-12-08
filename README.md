@@ -4,7 +4,7 @@ Website von Ylva Labs, ylvalabs.de: „Neue Kunden für Dienstleister.“ Linked
 Content-Agenturen im DACH-Raum. Stil: Öl-Renaissance (seit Dezember 2026). Rein statisches HTML/CSS/JS, kein Build-Schritt,
 ausgeliefert über GitHub Pages vom Branch `claude/inspiring-babbage-yy5mi9`.
 
-Die Zahlen im Abschnitt „III. Zahlen“ stammen anonymisiert aus dem Outreach-Cockpit eines aktuellen Kunden (Stand Ende November 2026).
+Die Zahlen im Abschnitt „III. Zahlen“ stammen anonymisiert aus dem Outreach-Cockpit eines aktuellen Kunden (Stand Ende November 2026). Seit 08.12.2026 kann das Cockpit sie automatisch liefern (Einstellung „Kundenzahlen aus Bereich“, Elemente `data-live="kunde…"`); bis dahin bleiben die festen Werte stehen.
 
 Der Block „Und bei uns selbst“ zeigt seit 08.12.2026 die eigenen Zahlen aus dem Outreach-Cockpit. Eine GitHub Action
 (`.github/workflows/zahlen.yml`, täglich und von Hand startbar) holt sie über `tools/zahlen.py` von
